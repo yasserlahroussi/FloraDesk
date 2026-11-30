@@ -1,0 +1,1 @@
+//point d'entrée, events, CRUD, recherche/filtre/tri
