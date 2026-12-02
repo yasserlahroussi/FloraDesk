@@ -1,5 +1,5 @@
 //fetch Open-Meteo
-  const api = 'http://localhost:3000';
+const api = 'http://localhost:3000';
 export async function loaddata(category = "", sort = "", search = "") {
 
   let parametre = {}
@@ -22,10 +22,14 @@ export async function loaddata(category = "", sort = "", search = "") {
 
 // creation des cartes
 export async function AjoutCard(data) {
-  await axios.post(`${api}/plants`,data)
+  await axios.post(`${api}/plants`, data)
 }
 
 //modification des cartes 
 
 
 //delette
+export async function deletee(id) {
+  await axios.delete(`${api}/plants/${id}`)
+
+}

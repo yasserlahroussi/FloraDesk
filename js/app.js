@@ -1,6 +1,6 @@
 //point d'entrée, events, CRUD, recherche/filtre/tri
 import { afficheCartes, CalculeKPI } from './render.js'
-import { loaddata, AjoutCard } from './api.js'
+import { loaddata, AjoutCard,deletee } from './api.js'
 
 const res = await loaddata()
 
@@ -162,3 +162,14 @@ btnCreation.addEventListener('click', async (e) => {
 
 
 // formulaire de modification des plantes
+
+//delete
+
+parent.addEventListener('click',async (e) => {
+    const btn = e.target.closest('.delete')
+    if (!btn) return
+    console.log(e.target)
+    console.log(btn.dataset.id)
+    let id=btn.dataset.id
+    await deletee(id)
+})
