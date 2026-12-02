@@ -24,3 +24,8 @@ export async function loaddata(category = "", sort = "", search = "") {
 export async function AjoutCard(data) {
   await axios.post(`${api}/plants`,data)
 }
+
+//modification des cartes 
+
+
+//delette

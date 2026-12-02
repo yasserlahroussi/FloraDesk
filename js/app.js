@@ -148,9 +148,17 @@ btnCreation.addEventListener('click', async (e) => {
         await AjoutCard(objet)
         const res = await loaddata()
         afficheCartes(parent, res)
-
+        document.getElementById("my_modal_1").close()
         ALERT_CREATION.classList.add("hidden")
+        document.querySelector('[name="name-creation"]').value = ""
+        document.querySelector('[name="Sname-creation"]').value = ""
+        document.querySelector('[name="quantity-creation"]').value = ""
+        document.querySelector('[name="price-creation"]').value = ""
+        document.querySelector('[name="image-creation"]').value = ""
     } else {
         ALERT_CREATION.classList.remove("hidden")
     }
 })
+
+
+// formulaire de modification des plantes
