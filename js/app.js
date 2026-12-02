@@ -1,5 +1,5 @@
 //point d'entrée, events, CRUD, recherche/filtre/tri
-import {afficheCartes,ajoutCategory} from './render.js'
+import {afficheCartes,ajoutCategory,CalculeKPI} from './render.js'
 import { loaddata } from './api.js'
 const res = await loaddata()
 
@@ -7,3 +7,10 @@ const res = await loaddata()
 const parent = document.getElementById("ParentCartes")
 afficheCartes(parent,res)
 ajoutCategory(document.getElementById("categorySelect"))
+
+//2 affichage des  kpi 
+const kpi =  CalculeKPI(res)
+document.getElementById("reference").textContent=kpi.reference
+document.getElementById("unite").textContent=kpi.unite
+document.getElementById("valeurStock").textContent=kpi.prixTotal+" DH"
+document.getElementById("critique").textContent=kpi.stockCritique

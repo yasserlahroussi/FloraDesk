@@ -111,4 +111,11 @@ export function afficheCartes(parent, data) {
     }
 }
 
-
+// calcule des kpi 
+export  function  CalculeKPI(data) {
+    const  reference =  data.length
+    const unite = data.reduce((total,plante)=>total+plante.quantity,0)
+    const prixTotal  =  data.reduce((total,plante)=>total+plante.quantity*plante.price,0)
+    const stockCritique =  data.filter(p  => p.quantity<5).length
+    return {reference,unite,prixTotal,stockCritique}
+}
