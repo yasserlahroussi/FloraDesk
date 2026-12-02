@@ -10,7 +10,7 @@ export async function loaddata(category = "", sort = "", search = "") {
     parametre._sort = sort
   }
   if (search !== "") {
-    parametre['name:contain'] = search
+    parametre['name:contains'] = search
   }
   const response = await axios.get(`${api}/plants`, {
     headers: {

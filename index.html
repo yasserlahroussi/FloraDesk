@@ -112,6 +112,9 @@
                     </div>
                 </div>
             </div>
+            <div>
+
+            </div>
         </section>
         <section class="m-10 p-10 bg-white rounded-xl">
             <div class="flex justify-between">
@@ -167,19 +170,19 @@
                 <div class="grid">
                     <label for="category" class=" text-[20px] font-medium">catégorie</label>
                     <select name="category" class="select select-success" id="categorySelect">
-                        <option>Tous les catégories</option>
+                        <option value="">Tous les catégories</option>
                     </select>
                 </div>
                 <div class="grid">
                     <label for="sort" class=" text-[20px] font-medium">Trier par</label>
-                    <select name="sort" class="select select-success" id="t">
-                        <option>Trier</option>
-                        <option>(A to Z)</option>
-                        <option>(Z to A)</option>
-                        <option>Price décroissant</option>
-                        <option>Price croissante</option>
-                        <option>Quantity décroissant</option>
-                        <option>Quantity croissante</option>
+                    <select name="sort" class="select select-success" id="sortSelect">
+                        <option value="">Trier</option>
+                        <option value="name">(A to Z)</option>
+                        <option value="-name">(Z to A)</option>
+                        <option  value="-price">Price décroissant</option>
+                        <option  value="price">Price croissante</option>
+                        <option value="-quantity">Quantity décroissant</option>
+                        <option  value="quantity">Quantity croissante</option>
                     </select>
                 </div>
             </div>

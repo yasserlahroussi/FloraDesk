@@ -15,6 +15,7 @@ export function ajoutCategory(parent) {
 }
 
 export function afficheCartes(parent, data) {
+    parent.textContent=""
     for (let i = 0; i < data.length; i++) {
         const carte = document.createElement("div")
         carte.classList = " carte max-w-xs bg-green-50 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden"
