@@ -2,17 +2,7 @@
 import { loaddata } from './api.js'
 const res = await loaddata()
 
-export function ajoutCategory(parent) {
-    let category = []
-    for (let i = 0; i < res.length; i++) {
-        if (!category.includes(res[i].category)) {
-            category.push(res[i].category)
-            const option = document.createElement("option")
-            option.textContent = res[i].category
-            parent.append(option)
-        }
-    }
-}
+
 
 export function afficheCartes(parent, data) {
     parent.textContent=""

@@ -20,3 +20,7 @@ export async function loaddata(category = "", sort = "", search = "") {
   return response.data
 }
 
+// creation des cartes
+export async function AjoutCard(data) {
+  await axios.post(`${api}/plants`,data)
+}
