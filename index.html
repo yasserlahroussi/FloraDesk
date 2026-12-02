@@ -7,8 +7,8 @@
     <title>FloraDesk</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
-      <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-      <script src="/js/api.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="/js/app.js" type="module" defer></script>
 </head>
 
 <body>
@@ -53,7 +53,7 @@
                 <h1 class="text-[36px] font-bold">Tableau de bord</h1>
                 <p class="text-grey  text-[10px]">Vue d'ensemble de l'inventaire de la pépinière, mise à jour à chaque
                     modification.</p>
-                <div class="flex gap-8 p-3">
+                <div class="grid grid-cols-4 gap-8 p-3">
                     <div class="bg-[white] p-3 rounded-xl">
                         <div class="flex items-center gap-2 p-3">
                             <div>
@@ -155,11 +155,37 @@
                 </div>
             </div>
         </section>
-        <section>
-            <h2>
-                Inventaire
+        <section class="p-10 bg-white m-10  rounded-xl">
+            <h2 class="pb-5 text-[36px] font-bold">
+                Inventaire de stock
             </h2>
-            <div></div>
+            <div class="grid grid-cols-4 gap-8">
+                <div class="grid col-span-2">
+                    <label for="recherche" class=" text-[20px] font-medium">Rechercher (par nom):</label>
+                    <input type="text" class="input input-success" placeholder="Rechercher...." />
+                </div>
+                <div class="grid">
+                    <label for="category" class=" text-[20px] font-medium">catégorie</label>
+                    <select name="category" class="select select-success" id="categorySelect">
+                        <option>Tous les catégories</option>
+                    </select>
+                </div>
+                <div class="grid">
+                    <label for="sort" class=" text-[20px] font-medium">Trier par</label>
+                    <select name="sort" class="select select-success" id="sortSelect">
+                        <option>Trier</option>
+                        <option>(A to Z)</option>
+                        <option>(Z to A)</option>
+                        <option>Price décroissant</option>
+                        <option>Price croissante</option>
+                        <option>Quantity décroissant</option>
+                        <option>Quantity croissante</option>
+                    </select>
+                </div>
+            </div>
+            <div id="ParentCartes" class="grid grid-cols-3 gap-8 m-5">
+               
+            </div>
         </section>
     </main>
 </body>
