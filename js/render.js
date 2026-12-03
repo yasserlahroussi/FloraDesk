@@ -1,9 +1,4 @@
 //affichage cartes, KPIs, états
-import { loaddata } from './api.js'
-const res = await loaddata()
-
-
-
 export function afficheCartes(parent, data) {
     parent.textContent = ""
     for (let i = 0; i < data.length; i++) {
@@ -121,4 +116,14 @@ export function CalculeKPI(data) {
     const prixTotal = data.reduce((total, plante) => total + plante.quantity * plante.price, 0)
     const stockCritique = data.filter(p => p.quantity < 5).length
     return { reference, unite, prixTotal, stockCritique }
+}
+
+export function afficheCities(data,parent) {
+    for (let i = 0; i < data.length; i++) {
+        const option = document.createElement("option")
+        option.textContent=data[i].city
+        option.setAttribute("data-lat",data[i].lat)
+        option.setAttribute("data-long",data[i].long)
+        parent.append(option)
+    }
 }

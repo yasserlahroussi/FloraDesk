@@ -1,7 +1,9 @@
 //point d'entrée, events, CRUD, recherche/filtre/tri
-import { afficheCartes, CalculeKPI } from './render.js'
-import { loaddata, AjoutCard, deletee, get_card, Modify_Plant } from './api.js'
-import { HideLoadingSectionKPI, showLoadingSectionKPI, ErorSection1 } from './etat.js'
+import { afficheCartes, CalculeKPI, afficheCities } from './render.js'
+import { loaddata, AjoutCard, deletee, get_card, Modify_Plant, getMeteo } from './api.js'
+import { HideLoadingSectionKPI, showLoadingSectionKPI, ErorSection1, ShowLoadingMeteo, HideLoadingMeteo } from './etat.js'
+import { cities } from '../data/cities.js'
+
 
 const res = await loaddata()
 
@@ -14,20 +16,25 @@ afficheCartes(parent, res)
 //2 affichage des  kpi 
 function affichageKPI() {
     const kpi = CalculeKPI(res)
+    const eror_section1 = document.getElementById('eror-section1')
+    eror_section1.classList.add("hidden")
     document.getElementById("reference").textContent = kpi.reference
     document.getElementById("unite").textContent = kpi.unite
     document.getElementById("valeurStock").textContent = kpi.prixTotal + " DH"
     document.getElementById("critique").textContent = kpi.stockCritique
 }
-showLoadingSectionKPI
+
+showLoadingSectionKPI()
 try {
+    const res = await loaddata()
+    let StockDATA = [...res]
+    afficheCartes(parent, res)
     affichageKPI()
 } catch (error) {
     ErorSection1()
 } finally {
     HideLoadingSectionKPI()
 }
-
 
 
 //3 erreur
@@ -71,7 +78,7 @@ function appliqueFilter() {
         let matchCategory = categorie === "" || plant.category === categorie
         return matchName && matchCategory
     })
-const valueSelectSort = tri.value
+    const valueSelectSort = tri.value
     if (valueSelectSort === "") {
         afficheCartes(parent, StockDATA)
         return
@@ -350,3 +357,55 @@ parent.addEventListener('click', async (e) => {
     let id = btn.dataset.id
     await deletee(id)
 })
+
+//meteo
+afficheCities(cities, document.getElementById("cities-MA"))
+
+const citie = document.getElementById("cities-MA")
+const BTNcities = document.getElementById("btn-meteo")
+BTNcities.addEventListener('click', async (e) => {
+    ShowLoadingMeteo()
+    try {
+        await selectcitie()
+    } catch (eror) {
+
+    } finally {
+        HideLoadingMeteo()
+    }
+
+})
+
+async function selectcitie() {
+    const temperature = document.getElementById("temperature")
+    const vent = document.getElementById("vent")
+    const rain = document.getElementById("rain")
+    const rique = document.getElementById("risque")
+    const conseil = document.getElementById("conseil")
+    let option = citie.selectedOptions[0]
+    console.log(option)
+    const meteo = await getMeteo(option.dataset.lat, option.dataset.long)
+    console.log(meteo)
+    temperature.textContent = meteo.current.temperature_2m + " °C"
+    vent.textContent = meteo.current.wind_speed_10m + " km/h"
+    rain.textContent = meteo.current.precipitation + " mm"
+    rique.textContent = meteo.daily.precipitation_probability_max[0] + " %"
+    document.getElementById("city").textContent = citie.value + ", Maroc"
+
+    let ProbaPluie = meteo.daily.precipitation_probability_max[0]
+    if (ProbaPluie < 30) {
+        conseil.textContent = "  Le temps est probablement sec !!!"
+    } else if (ProbaPluie < 60) {
+        conseil.textContent = "  Une pluie est possible ! Surveillez la météo et évitez d'arroser excessivement vos plantes."
+    } else {
+        conseil.textContent = "  La pluie est probable ! Évitez l'arrosage inutile et protégez les plantes sensibles à l'excès d'eau."
+    }
+}
+
+ShowLoadingMeteo()
+try {
+    selectcitie()
+} catch (eror) {
+
+} finally {
+    HideLoadingMeteo()
+}
