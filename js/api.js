@@ -26,6 +26,12 @@ export async function AjoutCard(data) {
 }
 
 //modification des cartes 
+export async function get_card(id) {
+  return await axios.get(`${api}/plants/${id}`)
+}
+export async function Modify_Plant(id, data) {
+  await axios.put(`${api}/plants/${id}`, data)
+}
 
 
 //delette

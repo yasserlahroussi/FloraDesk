@@ -5,14 +5,18 @@ const res = await loaddata()
 
 
 export function afficheCartes(parent, data) {
-    parent.textContent=""
+    parent.textContent = ""
     for (let i = 0; i < data.length; i++) {
         const carte = document.createElement("div")
-        carte.classList = " carte max-w-xs bg-green-50 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden"
+        carte.classList = " carte relative  max-w-xs bg-green-50 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden"
         //partie image
         const image = document.createElement("img")
         image.classList = "w-full h-48 object-cover"
         image.setAttribute("src", data[i].image)
+        //span de produit moin de 5 en quantité 
+        const span = document.createElement("span")
+        span.textContent = "En stock critique"
+        span.classList = "absolute top-3 left-3 z-10 bg-orange-500 text-white text-xs font-semibold px-3 py-1 rounded-full shadow-md"
         //partie titre et info
         const partieText = document.createElement("div")
         partieText.classList = "p-5 flex flex-col gap-4"
@@ -71,43 +75,50 @@ export function afficheCartes(parent, data) {
         expositionValue.classList = "font-semibold text-gray-900"
         expositionValue.textContent = data[i].exposition
         //append exposition 
-        partieExposition.append(expositionTilte,expositionValue)
+        partieExposition.append(expositionTilte, expositionValue)
         //append to partie info
-        partieInfo.append(partieStock,partiePrice,partieExposition)
+        partieInfo.append(partieStock, partiePrice, partieExposition)
         //partie des btn
         const partieBtn = document.createElement("div")
-        partieBtn.classList="grid grid-cols-2 gap-8"
+        partieBtn.classList = "grid grid-cols-2 gap-8"
         //partie suppimer 
         const partieSupprimer = document.createElement("div")
         //partie modify 
         const partieModify = document.createElement("div")
         //btn supprimer 
         const btnSupprimer = document.createElement("button")
-        btnSupprimer.classList="delete flex-1 w-full py-2 rounded-xl bg-red-100 text-red-700 font-medium hover:bg-red-200 transition-colors"
-        btnSupprimer.textContent="Supprimer"
-        btnSupprimer.setAttribute("data-id",data[i].id)
+        btnSupprimer.classList = "delete flex-1 w-full py-2 rounded-xl bg-red-100 text-red-700 font-medium hover:bg-red-200 transition-colors"
+        btnSupprimer.textContent = "Supprimer"
+        btnSupprimer.setAttribute("data-id", data[i].id)
         //btn modify
         const btnModify = document.createElement("button")
-        btnModify.classList="flex-1 py-2 w-full rounded-xl bg-green-600 text-white font-medium hover:bg-green-700 transition-colors"
-        btnModify.textContent="Modifier"
+        btnModify.classList = "modify flex-1 py-2 w-full rounded-xl bg-green-600 text-white font-medium hover:bg-green-700 transition-colors"
+        btnModify.textContent = "Modifier"
+        btnModify.setAttribute("data-id", data[i].id)
         //append btn
         partieSupprimer.append(btnSupprimer)
         partieModify.append(btnModify)
-        partieBtn.append(partieSupprimer,partieModify)
+        partieBtn.append(partieSupprimer, partieModify)
         // append to partie text
-        partieText.append(partieTitre,partieInfo,partieBtn)
+        partieText.append(partieTitre, partieInfo, partieBtn)
         //append to carte 
-        carte.append(image,partieText) 
+        if (data[i].quantity > 5) {
+            carte.append(image, partieText)
+        } else {
+            carte.append(span, image, partieText)
+        }
+
         //append to parent 
         parent.append(carte)
+
     }
 }
 
 // calcule des kpi 
-export  function  CalculeKPI(data) {
-    const  reference =  data.length
-    const unite = data.reduce((total,plante)=>total+plante.quantity,0)
-    const prixTotal  =  data.reduce((total,plante)=>total+plante.quantity*plante.price,0)
-    const stockCritique =  data.filter(p  => p.quantity<5).length
-    return {reference,unite,prixTotal,stockCritique}
+export function CalculeKPI(data) {
+    const reference = data.length
+    const unite = data.reduce((total, plante) => Number(total) + Number(plante.quantity), 0)
+    const prixTotal = data.reduce((total, plante) => total + plante.quantity * plante.price, 0)
+    const stockCritique = data.filter(p => p.quantity < 5).length
+    return { reference, unite, prixTotal, stockCritique }
 }

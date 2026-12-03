@@ -1,6 +1,6 @@
 //point d'entrée, events, CRUD, recherche/filtre/tri
 import { afficheCartes, CalculeKPI } from './render.js'
-import { loaddata, AjoutCard,deletee } from './api.js'
+import { loaddata, AjoutCard, deletee, get_card,Modify_Plant } from './api.js'
 
 const res = await loaddata()
 
@@ -162,14 +162,133 @@ btnCreation.addEventListener('click', async (e) => {
 
 
 // formulaire de modification des plantes
+//regex de formulaires de modification 
+let Check_Name_Modify = true
+let Check_SName_Modify = true
+let Check_Quanity_Modify = true
+let Check_Price_Modify = true
+let Check_Image_Modify = true
+
+document.querySelector('[name="name-modify"]').addEventListener('input', (e) => {
+    Check_Name_Modify = /^\p{L}[\p{L}\s'’\-]{1,49}$/u.test(document.querySelector('[name="name-modify"]').value)
+    const ALERT_NOM_modify = document.getElementById("alert-nom-modify")
+    if (Check_Name_Modify) {
+        e.currentTarget.classList.add("input-success")
+        e.currentTarget.classList.remove("input-error")
+        ALERT_NOM_modify.classList.add("hidden")
+    } else {
+        e.currentTarget.classList.add("input-error")
+        e.currentTarget.classList.remove("input-success")
+        ALERT_NOM_modify.classList.remove("hidden")
+    }
+})
+document.querySelector('[name="Sname-modify"]').addEventListener('input', (e) => {
+    Check_SName_Modify = /^\p{L}[\p{L}\s'’\-]{1,49}$/u.test(document.querySelector('[name="Sname-modify"]').value)
+    const ALERT_SNOM_modify = document.getElementById("alert-Snom-modify")
+    if (Check_SName_Modify) {
+        e.currentTarget.classList.add("input-success")
+        e.currentTarget.classList.remove("input-error")
+        ALERT_SNOM_modify.classList.add("hidden")
+    } else {
+        e.currentTarget.classList.add("input-error")
+        e.currentTarget.classList.remove("input-success")
+        ALERT_SNOM_modify.classList.remove("hidden")
+    }
+})
+document.querySelector('[name="quantity-modify"]').addEventListener('input', (e) => {
+    Check_Quanity_Modify = /^(0|[1-9]\d{0,4})$/.test(document.querySelector('[name="quantity-modify"]').value)
+    const ALERT_QUANTITY_modify = document.getElementById("alert-quantity-modify")
+    if (Check_Quanity_Modify) {
+        e.currentTarget.classList.add("input-success")
+        e.currentTarget.classList.remove("input-error")
+        ALERT_QUANTITY_modify.classList.add("hidden")
+    } else {
+        e.currentTarget.classList.add("input-error")
+        e.currentTarget.classList.remove("input-success")
+        ALERT_QUANTITY_modify.classList.remove("hidden")
+    }
+})
+document.querySelector('[name="price-modify"]').addEventListener('input', (e) => {
+    Check_Price_Modify = /^(0|[1-9]\d{0,5})([.,]\d{1,2})?$/.test(document.querySelector('[name="price-modify"]').value) && Number(document.querySelector('[name="price-modify"]').value) > 1
+    const ALERT_PRICE_modify = document.getElementById("alert-price-modify")
+    if (Check_Price_Modify) {
+        e.currentTarget.classList.add("input-success")
+        e.currentTarget.classList.remove("input-error")
+        ALERT_PRICE_modify.classList.add("hidden")
+    } else {
+        e.currentTarget.classList.add("input-error")
+        e.currentTarget.classList.remove("input-success")
+        ALERT_PRICE_modify.classList.remove("hidden")
+    }
+})
+document.querySelector('[name="image-modify"]').addEventListener('input', (e) => {
+    Check_Image_Modify = /^https?:\/\/[^\s/$.?#][^\s]*$/i.test(document.querySelector('[name="image-modify"]').value)
+    const ALERT_IMAGE_modify = document.getElementById("alert-image-modify")
+    if (Check_Image_Modify) {
+        e.currentTarget.classList.add("input-success")
+        e.currentTarget.classList.remove("input-error")
+        ALERT_IMAGE_modify.classList.add("hidden")
+    } else {
+        e.currentTarget.classList.add("input-error")
+        e.currentTarget.classList.remove("input-success")
+        ALERT_IMAGE_modify.classList.remove("hidden")
+    }
+})
+
+//affichage des info des plantes dans la modal 
+parent.addEventListener('click', async (e) => {
+    const btn = e.target.closest('.modify')
+    if (!btn) return
+    console.log(btn)
+    let id = btn.dataset.id
+    let { data } = await get_card(id)
+    my_modal_5.showModal()
+    my_modal_5.querySelector('[name="name-modify"]').value = data.name
+    my_modal_5.querySelector('[name="Sname-modify"]').value = data.scientificName
+    my_modal_5.querySelector('[name="category-modify"]').value = data.category
+    my_modal_5.querySelector('[name="exposition-modify"]').value = data.exposition
+    my_modal_5.querySelector('[name="watering-modify"]').value = data.watering
+    my_modal_5.querySelector('[name="quantity-modify"]').value = data.quantity
+    my_modal_5.querySelector('[name="price-modify"]').value = data.price
+    my_modal_5.querySelector('[name="image-modify"]').value = data.image
+    my_modal_5.querySelector('[name="id-modify"]').value = data.id
+})
+
+//submit des info de modification 
+const MODIFY = document.getElementById("btn-modify")
+MODIFY.addEventListener("click", async(e) => {
+    const ALERT_MODIFY = document.getElementById("alert-global-modify")
+    const Check_Modify = Check_Name_Modify && Check_SName_Modify && Check_Quanity_Modify && Check_Price_Modify && Check_Image_Modify
+    let objet = {
+        id: my_modal_5.querySelector('[name="id-modify"]').value,
+        name: my_modal_5.querySelector('[name="name-modify"]').value,
+        scientificName: my_modal_5.querySelector('[name="Sname-modify"]').value,
+        category: my_modal_5.querySelector('[name="category-modify"]').value,
+        exposition: my_modal_5.querySelector('[name="exposition-modify"]').value,
+        watering: my_modal_5.querySelector('[name="watering-modify"]').value,
+        quantity: my_modal_5.querySelector('[name="quantity-modify"]').value,
+        price: my_modal_5.querySelector('[name="price-modify"]').value,
+        image: my_modal_5.querySelector('[name="image-modify"]').value
+    }
+    if (Check_Modify) {
+        await Modify_Plant(objet.id,objet)
+        const res = await loaddata()
+        afficheCartes(parent, res)
+        document.getElementById("my_modal_1").close()
+        ALERT_MODIFY.classList.add("hidden")
+    } else {
+        ALERT_MODIFY.classList.remove("hidden")
+    }
+
+})
 
 //delete
 
-parent.addEventListener('click',async (e) => {
+parent.addEventListener('click', async (e) => {
     const btn = e.target.closest('.delete')
     if (!btn) return
     console.log(e.target)
     console.log(btn.dataset.id)
-    let id=btn.dataset.id
+    let id = btn.dataset.id
     await deletee(id)
 })
