@@ -1,17 +1,7 @@
 //fetch Open-Meteo
 const api = 'http://localhost:3000';
-export async function loaddata(category = "", sort = "", search = "") {
-
+export async function loaddata() {
   let parametre = {}
-  if (category !== "") {
-    parametre.category = category
-  }
-  if (sort !== "") {
-    parametre._sort = sort
-  }
-  if (search !== "") {
-    parametre['name:contains'] = search
-  }
   const response = await axios.get(`${api}/plants`, {
     headers: {
     },
@@ -37,5 +27,6 @@ export async function Modify_Plant(id, data) {
 //delette
 export async function deletee(id) {
   await axios.delete(`${api}/plants/${id}`)
-
 }
+
+//api meteo

@@ -1,22 +1,31 @@
 //point d'entrée, events, CRUD, recherche/filtre/tri
 import { afficheCartes, CalculeKPI } from './render.js'
-import { loaddata, AjoutCard, deletee, get_card,Modify_Plant } from './api.js'
+import { loaddata, AjoutCard, deletee, get_card, Modify_Plant } from './api.js'
+import { HideLoadingSectionKPI, showLoadingSectionKPI, ErorSection1 } from './etat.js'
 
 const res = await loaddata()
+
+let StockDATA = [...res]
 
 //1 affichage des cartes 
 const parent = document.getElementById("ParentCartes")
 afficheCartes(parent, res)
 
 //2 affichage des  kpi 
-try {
+function affichageKPI() {
     const kpi = CalculeKPI(res)
     document.getElementById("reference").textContent = kpi.reference
     document.getElementById("unite").textContent = kpi.unite
     document.getElementById("valeurStock").textContent = kpi.prixTotal + " DH"
     document.getElementById("critique").textContent = kpi.stockCritique
+}
+showLoadingSectionKPI
+try {
+    affichageKPI()
 } catch (error) {
-
+    ErorSection1()
+} finally {
+    HideLoadingSectionKPI()
 }
 
 
@@ -25,31 +34,80 @@ try {
 
 
 //4 filtre/recherche/tri
-function Filtre() {
+// function Filtre() {
 
-    const recherche = document.getElementById("recherche")
-    const category = document.getElementById("categorySelect")
-    const tri = document.getElementById("sortSelect")
+//     const recherche = document.getElementById("recherche")
+//     const category = document.getElementById("categorySelect")
+//     const tri = document.getElementById("sortSelect")
 
-    //event
-    recherche.addEventListener('input', async () => {
-        console.log(recherche.value)
-        const res = await loaddata(category.value, tri.value, recherche.value)
-        afficheCartes(parent, res)
+//     //event
+//     recherche.addEventListener('input', async () => {
+//         console.log(recherche.value)
+//         const res = await loaddata(category.value, tri.value, recherche.value)
+//         afficheCartes(parent, res)
+//     })
+
+//     category.addEventListener('change', async () => {
+//         const res = await loaddata(category.value, tri.value, recherche.value)
+//         afficheCartes(parent, res)
+//     })
+
+//     tri.addEventListener('change', async () => {
+//         const res = await loaddata(category.value, tri.value, recherche.value)
+//         afficheCartes(parent, res)
+//     })
+// }
+
+
+const recherchee = document.getElementById("recherche")
+const category = document.getElementById("categorySelect")
+const tri = document.getElementById("sortSelect")
+
+function appliqueFilter() {
+    let recherche = recherchee.value.trim().toLowerCase()
+    let categorie = category.value
+    StockDATA = res.filter(plant => {
+        let matchName = plant.name.toLowerCase().includes(recherche)
+        let matchCategory = categorie === "" || plant.category === categorie
+        return matchName && matchCategory
     })
+const valueSelectSort = tri.value
+    if (valueSelectSort === "") {
+        afficheCartes(parent, StockDATA)
+        return
+    }
+    switch (tri.value) {
+        case "name":
+            StockDATA.sort((a, b) => a.name.localeCompare(b.name))
+            break;
 
-    category.addEventListener('change', async () => {
-        const res = await loaddata(category.value, tri.value, recherche.value)
-        afficheCartes(parent, res)
-    })
+        case "-name":
+            StockDATA.sort((a, b) => b.name.localeCompare(a.name))
+            break;
 
-    tri.addEventListener('change', async () => {
-        const res = await loaddata(category.value, tri.value, recherche.value)
-        afficheCartes(parent, res)
-    })
+        case "price":
+            StockDATA.sort((a, b) => a.price - b.price)
+            break;
+        case "-price":
+            StockDATA.sort((a, b) => b.price - a.price)
+            break;
+
+        case "quantity":
+            StockDATA.sort((a, b) => a.quantity - b.quantity)
+            break;
+
+
+        case "-quantity":
+            StockDATA.sort((a, b) => b.quantity - a.quantity)
+            break;
+
+    }
+    afficheCartes(parent, StockDATA)
 }
-Filtre()
-
+appliqueFilter()
+recherchee.addEventListener("input", appliqueFilter)
+category.addEventListener("change", appliqueFilter)
+tri.addEventListener("change", appliqueFilter)
 //5 CRUD
 
 //A ajoute des plantes
@@ -256,7 +314,7 @@ parent.addEventListener('click', async (e) => {
 
 //submit des info de modification 
 const MODIFY = document.getElementById("btn-modify")
-MODIFY.addEventListener("click", async(e) => {
+MODIFY.addEventListener("click", async (e) => {
     const ALERT_MODIFY = document.getElementById("alert-global-modify")
     const Check_Modify = Check_Name_Modify && Check_SName_Modify && Check_Quanity_Modify && Check_Price_Modify && Check_Image_Modify
     let objet = {
@@ -271,7 +329,7 @@ MODIFY.addEventListener("click", async(e) => {
         image: my_modal_5.querySelector('[name="image-modify"]').value
     }
     if (Check_Modify) {
-        await Modify_Plant(objet.id,objet)
+        await Modify_Plant(objet.id, objet)
         const res = await loaddata()
         afficheCartes(parent, res)
         document.getElementById("my_modal_1").close()
