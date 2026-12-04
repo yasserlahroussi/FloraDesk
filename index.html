@@ -9,6 +9,7 @@
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="/js/app.js" type="module" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.26/dist/sweetalert2.all.min.js"></script>
 </head>
 
 <body>
@@ -204,10 +205,6 @@
                 <h1 class="text-[36px] font-bold">Tableau de bord</h1>
                 <p class="text-grey  text-[10px]">Vue d'ensemble de l'inventaire de la pépinière, mise à jour à chaque
                     modification.</p>
-                <div id="eror-section1" class="hidden w-full p-10 bg-[green] m-5 rounded-lg flex justify-around items-center">
-                    <p class="text-[white] text-[36px] font-bold">EROOOR!!! en partie tableau de Bord </p>
-                    <button class="btn">Acualiser</button>
-                </div>
                 <div id="tableau-bord" class="grid grid-cols-4 gap-8 p-3">
                     <div class="bg-[white] p-3 rounded-xl">
                         <div class="flex items-center gap-2 p-3">
@@ -301,42 +298,49 @@
                     </div>
                 </div>
             </div>
-            <div>
-                <p class="text-[36px] font-bold" id="city">cities</p>
+
+            <div id="meteo-affiche">
+                <div>
+                    <p class="text-[36px] font-bold" id="city">cities</p>
+                </div>
+                <div class="grid grid-cols-2 p-3 gap-4">
+                    <div class="bg-green-100 p-5 rounded-xl">
+                        <p class="text-[20px] font-medium">Température</p>
+                        <p class="text-[20px] meteo" id="temperature"></p>
+                        <div id="loading-meteo" class="flex items-center justify-center bg-white/40 rounded-xl">
+                            <span class="loading loading-spinner loading-lg text-green"></span>
+                        </div>
+                    </div>
+                    <div class="bg-green-100 p-5 rounded-xl">
+                        <p class="text-[20px] font-medium">Vent</p>
+                        <p class="text-[20px] meteo" id="vent"></p>
+                        <div id="loading-meteo" class="flex items-center justify-center bg-white/40 rounded-xl">
+                            <span class="loading loading-spinner loading-lg text-green"></span>
+                        </div>
+                    </div>
+                    <div class="bg-green-100 p-5 rounded-xl">
+                        <p class="text-[20px] font-medium">Précipitations</p>
+                        <p class="text-[20px] meteo" id="rain"></p>
+                        <div id="loading-meteo" class="flex items-center justify-center bg-white/40 rounded-xl">
+                            <span class="loading loading-spinner loading-lg text-green"></span>
+                        </div>
+                    </div>
+                    <div class="bg-green-100 p-5 rounded-xl">
+                        <p class="text-[18px] font-medium">Risque de pluie</p>
+                        <p class="text-[20px] meteo" id="risque"></p>
+                        <div id="loading-meteo" class="flex items-center justify-center bg-white/40 rounded-xl">
+                            <span class="loading loading-spinner loading-lg text-green"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-5 rounded-xl bg-blue-100 m-5 text-[15px] flex">
+                    <p class="font-bold">Conseil d'entretien :</p>
+                    <p id="conseil"></p>
+                </div>
             </div>
-            <div class="grid grid-cols-2 p-3 gap-4">
-                <div class="bg-green-100 p-5 rounded-xl">
-                    <p class="text-[20px] font-medium">Température</p>
-                    <p class="text-[20px] meteo" id="temperature"></p>
-                    <div id="loading-meteo" class="flex items-center justify-center bg-white/40 rounded-xl">
-                        <span class="loading loading-spinner loading-lg text-green"></span>
-                    </div>
-                </div>
-                <div class="bg-green-100 p-5 rounded-xl">
-                    <p class="text-[20px] font-medium">Vent</p>
-                    <p class="text-[20px] meteo" id="vent"></p>
-                    <div id="loading-meteo" class="flex items-center justify-center bg-white/40 rounded-xl">
-                        <span class="loading loading-spinner loading-lg text-green"></span>
-                    </div>
-                </div>
-                <div class="bg-green-100 p-5 rounded-xl">
-                    <p class="text-[20px] font-medium">Précipitations</p>
-                    <p class="text-[20px] meteo" id="rain"></p>
-                    <div id="loading-meteo" class="flex items-center justify-center bg-white/40 rounded-xl">
-                        <span class="loading loading-spinner loading-lg text-green"></span>
-                    </div>
-                </div>
-                <div class="bg-green-100 p-5 rounded-xl">
-                    <p class="text-[18px] font-medium">Risque de pluie</p>
-                    <p class="text-[20px] meteo" id="risque"></p>
-                    <div id="loading-meteo" class="flex items-center justify-center bg-white/40 rounded-xl">
-                        <span class="loading loading-spinner loading-lg text-green"></span>
-                    </div>
-                </div>
-            </div>
-            <div class="p-5 rounded-xl bg-blue-100 m-5 text-[15px] flex">
-                <p class="font-bold">Conseil d'entretien :</p>
-                <p id="conseil"></p>
+            <div id="eror-section"
+                class="hidden w-full p-10 bg-[green] m-5 rounded-lg flex justify-around items-center">
+                <p class="text-[white] text-[36px] font-bold">EROOOR!!! Cliquer a nouveau sur Afficher</p>
             </div>
         </section>
         <section class="p-10 bg-white m-10  rounded-xl">
@@ -376,7 +380,11 @@
                 <span class="loading loading-spinner loading-lg text-white"></span>
             </div>
             <div id="ParentCartes" class="grid grid-cols-4 gap-8 m-5">
-
+            </div>
+            <div id="ParentEmpty"
+                class="hidden p-10 bg-green-100 m-5 rounded-xl flex justify-center flex-col items-center">
+                <p>Pas de resultat pour votre filtre!!!!!</p>
+                <button class="btn" id="renitialiser">Réinitialiser les filtres</button>
             </div>
         </section>
     </main>
