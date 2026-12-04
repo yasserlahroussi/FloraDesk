@@ -1,15 +1,8 @@
 //affichage cartes, KPIs, états
 export function afficheCartes(parent, data) {
     parent.textContent = ""
-    const empty = document.getElementById("ParentEmpty")
-    if (data.length == 0) {
-        empty.classList.remove("hidden")
-        parent.classList.add("hidden")
-        return
-    }
+    const erreur = document.getElementById("eror-section-inventaire")
     for (let i = 0; i < data.length; i++) {
-        empty.classList.add("hidden")
-        parent.classList.remove("hidden")
         const carte = document.createElement("div")
         carte.classList = " carte relative  max-w-xs bg-green-50 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden"
         //partie image

@@ -1,23 +1,27 @@
 //point d'entrée, events, CRUD, recherche/filtre/tri
 import { afficheCartes, CalculeKPI, afficheCities } from './render.js'
 import { loaddata, AjoutCard, deletee, get_card, Modify_Plant, getMeteo } from './api.js'
-import { HideLoadingSectionKPI, showLoadingSectionKPI, ErrorMeteo, ShowLoadingMeteo, HideLoadingMeteo } from './etat.js'
+import { HideLoadingSectionKPI, showLoadingSectionKPI, ErrorMeteo, ShowLoadingMeteo, HideLoadingMeteo, erreurInventaire } from './etat.js'
 import { cities } from '../data/cities.js'
 
 
-const res = await loaddata()
 
-let StockDATA = [...res]
-
-//1 affichage des cartes 
-
-const parent = document.getElementById("ParentCartes")
-afficheCartes(parent, res)
-
+//1 affichage des cartes
+const res = []
+let StockDATA = []
+try {
+    const res = await loaddata()
+    const parent = document.getElementById("ParentCartes")
+    afficheCartes(parent, res)
+} catch (error) {
+    erreurInventaire()
+    console.log(error)
+}
 
 
 //2 affichage des  kpi 
-function affichageKPI() {
+async function affichageKPI() {
+    const res = await loaddata()
     const kpi = CalculeKPI(res)
     document.getElementById("reference").textContent = kpi.reference
     document.getElementById("unite").textContent = kpi.unite
@@ -64,8 +68,9 @@ const recherchee = document.getElementById("recherche")
 const category = document.getElementById("categorySelect")
 const tri = document.getElementById("sortSelect")
 
-function appliqueFilter() {
+async function appliqueFilter() {
     let recherche = recherchee.value.trim().toLowerCase()
+    const res = await loaddata()
     let categorie = category.value
     StockDATA = res.filter(plant => {
         let matchName = plant.name.toLowerCase().includes(recherche)
@@ -103,7 +108,14 @@ function appliqueFilter() {
             break;
 
     }
-    afficheCartes(parent, StockDATA)
+    const empty = document.getElementById("ParentEmpty")
+    if (StockDATA.length == 0) {
+        empty.classList.remove("hidden")
+        return
+    } else {
+        afficheCartes(parent, StockDATA)
+    }
+
 }
 function annulerFiltre() {
     recherchee.value = ""
@@ -185,7 +197,7 @@ document.querySelector('[name="price-creation"]').addEventListener('input', (e) 
 })
 
 document.querySelector('[name="image-creation"]').addEventListener('input', (e) => {
-    imageCreation = /^https?:\/\/[^\s/$.?#][^\s]*$/i.test(document.querySelector('[name="image-creation"]').value) ||document.querySelector('[name="image-creation"]').value.trim()==""
+    imageCreation = /^https?:\/\/[^\s/$.?#][^\s]*$/i.test(document.querySelector('[name="image-creation"]').value) || document.querySelector('[name="image-creation"]').value.trim() == ""
     const ALERT_IMAGE_CREATION = document.getElementById("alert-image-creation")
     if (imageCreation) {
         e.currentTarget.classList.add("input-success")

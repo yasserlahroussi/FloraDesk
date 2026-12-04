@@ -40,3 +40,7 @@ export function ErrorMeteo(){
 erreur.classList.remove("hidden")
 InfoMeteo.classList.add("hidden")
 }
+export function erreurInventaire(){
+    const erreur = document.getElementById("eror-section-inventaire")
+    erreur.classList.remove("hidden")
+}
