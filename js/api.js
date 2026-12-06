@@ -1,7 +1,12 @@
 //fetch Open-Meteo
 const api = 'http://localhost:3000';
 export async function loaddata() {
-  const response = await axios.get(`${api}/plants`);
+  let parametre = {}
+  const response = await axios.get(`${api}/plants`, {
+    headers: {
+    },
+    params: parametre
+  });
   return response.data
 }
 

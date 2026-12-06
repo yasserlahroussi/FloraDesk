@@ -18,8 +18,8 @@
       "category": "Aromatique",
       "exposition": "Mi-ombre",
       "watering": "Modéré",
-      "quantity": 33,
-      "price": 13,
+      "quantity": "33",
+      "price": "13",
       "image": "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
     },
     {
@@ -29,7 +29,7 @@
       "category": "Aromatique",
       "exposition": "Plein soleil",
       "watering": "Modéré",
-      "quantity": "3",
+      "quantity": "17",
       "price": "31",
       "image": "https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80"
     },
@@ -40,7 +40,7 @@
       "category": "Aromatique",
       "exposition": "Plein soleil",
       "watering": "Modéré",
-      "quantity": 7,
+      "quantity": "7",
       "price": 29,
       "image": "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
     },
@@ -1220,17 +1220,6 @@
       "quantity": 5,
       "price": 109.5,
       "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "name": "yasser",
-      "scientificName": "yasser",
-      "category": "Aromatique",
-      "exposition": "Plein soleil",
-      "watering": "Modéré",
-      "quantity": "61",
-      "price": "11",
-      "image": "",
-      "id": "xFhoPGsUOss"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

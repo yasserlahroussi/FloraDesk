@@ -1,22 +1,15 @@
 //point d'entrée, events, CRUD, recherche/filtre/tri
 import { afficheCartes, CalculeKPI, afficheCities } from './render.js'
 import { loaddata, AjoutCard, deletee, get_card, Modify_Plant, getMeteo } from './api.js'
-import { HideLoadingSectionKPI, showLoadingSectionKPI, ErrorMeteo, ShowLoadingMeteo, HideLoadingMeteo, erreurInventaire } from './etat.js'
+import { HideLoadingSectionKPI, showLoadingSectionKPI, ErrorMeteo, ShowLoadingMeteo, HideLoadingMeteo, erreurInventaire, showloadingInventaire, hideloadingInventaire } from './etat.js'
 import { cities } from '../data/cities.js'
 
 
 
 //1 affichage des cartes
-const res = []
+const parent = document.getElementById("ParentCartes")
+
 let StockDATA = []
-try {
-    const res = await loaddata()
-    const parent = document.getElementById("ParentCartes")
-    afficheCartes(parent, res)
-} catch (error) {
-    erreurInventaire()
-    console.log(error)
-}
 
 
 //2 affichage des  kpi 
@@ -29,39 +22,22 @@ async function affichageKPI() {
     document.getElementById("critique").textContent = kpi.stockCritique
 }
 
-showLoadingSectionKPI()
-affichageKPI()
-HideLoadingSectionKPI()
+
+
+async function actualiserKPI() {
+    showLoadingSectionKPI()
+    try {
+        await affichageKPI()
+    } catch (error) {
+        erreurInventaire()
+    } finally {
+        HideLoadingSectionKPI()
+    }
+}
+actualiserKPI()
 
 
 
-//3 erreur
-
-
-//4 filtre/recherche/tri
-// function Filtre() {
-
-//     const recherche = document.getElementById("recherche")
-//     const category = document.getElementById("categorySelect")
-//     const tri = document.getElementById("sortSelect")
-
-//     //event
-//     recherche.addEventListener('input', async () => {
-//         console.log(recherche.value)
-//         const res = await loaddata(category.value, tri.value, recherche.value)
-//         afficheCartes(parent, res)
-//     })
-
-//     category.addEventListener('change', async () => {
-//         const res = await loaddata(category.value, tri.value, recherche.value)
-//         afficheCartes(parent, res)
-//     })
-
-//     tri.addEventListener('change', async () => {
-//         const res = await loaddata(category.value, tri.value, recherche.value)
-//         afficheCartes(parent, res)
-//     })
-// }
 
 
 const recherchee = document.getElementById("recherche")
@@ -69,64 +45,79 @@ const category = document.getElementById("categorySelect")
 const tri = document.getElementById("sortSelect")
 
 async function appliqueFilter() {
-    let recherche = recherchee.value.trim().toLowerCase()
-    const res = await loaddata()
-    let categorie = category.value
-    StockDATA = res.filter(plant => {
-        let matchName = plant.name.toLowerCase().includes(recherche)
-        let matchCategory = categorie === "" || plant.category === categorie
-        return matchName && matchCategory
-    })
-    const valueSelectSort = tri.value
-    if (valueSelectSort === "") {
+    showloadingInventaire()
+    try {
+        let recherche = recherchee.value.trim().toLowerCase()
+        const res = await loaddata()
+        let categorie = category.value
+        StockDATA = res.filter(plant => {
+            let matchName = plant.name.toLowerCase().includes(recherche)
+            let matchCategory = categorie === "" || plant.category === categorie
+            return matchName && matchCategory
+        })
+        switch (tri.value) {
+            case "name":
+                StockDATA.sort((a, b) => a.name.localeCompare(b.name))
+                break;
+
+            case "-name":
+                StockDATA.sort((a, b) => b.name.localeCompare(a.name))
+                break;
+
+            case "price":
+                StockDATA.sort((a, b) => a.price - b.price)
+                break;
+            case "-price":
+                StockDATA.sort((a, b) => b.price - a.price)
+                break;
+
+            case "quantity":
+                StockDATA.sort((a, b) => a.quantity - b.quantity)
+                break;
+
+
+            case "-quantity":
+                StockDATA.sort((a, b) => b.quantity - a.quantity)
+                break;
+
+        }
+        const parent = document.getElementById("ParentCartes")
         afficheCartes(parent, StockDATA)
-        return
+    } catch (error) {
+        erreurInventaire()
+        document.getElementById("ParentCartes").classList.add("hidden")
+    } finally {
+        hideloadingInventaire()
     }
-    switch (tri.value) {
-        case "name":
-            StockDATA.sort((a, b) => a.name.localeCompare(b.name))
-            break;
 
-        case "-name":
-            StockDATA.sort((a, b) => b.name.localeCompare(a.name))
-            break;
-
-        case "price":
-            StockDATA.sort((a, b) => a.price - b.price)
-            break;
-        case "-price":
-            StockDATA.sort((a, b) => b.price - a.price)
-            break;
-
-        case "quantity":
-            StockDATA.sort((a, b) => a.quantity - b.quantity)
-            break;
-
-
-        case "-quantity":
-            StockDATA.sort((a, b) => b.quantity - a.quantity)
-            break;
-
-    }
-    const empty = document.getElementById("ParentEmpty")
-    if (StockDATA.length == 0) {
-        empty.classList.remove("hidden")
-        return
-    } else {
-        afficheCartes(parent, StockDATA)
-    }
 
 }
 function annulerFiltre() {
     recherchee.value = ""
+    localStorage.setItem('recherche', "")
     category.value = ""
+    localStorage.setItem("category", "")
     tri.value = ""
+    localStorage.setItem('tri', "")
     appliqueFilter()
 }
+
+recherchee.value = localStorage.getItem('recherche')
+category.value = localStorage.getItem('category')
+tri.value = localStorage.getItem('tri')
 appliqueFilter()
-recherchee.addEventListener("input", appliqueFilter)
-category.addEventListener("change", appliqueFilter)
-tri.addEventListener("change", appliqueFilter)
+recherchee.addEventListener("input", () => {
+    appliqueFilter()
+    localStorage.setItem('recherche', recherchee.value)
+})
+category.addEventListener("change", () => {
+    appliqueFilter()
+    localStorage.setItem("category", category.value)
+})
+tri.addEventListener("change", () => {
+    appliqueFilter()
+    localStorage.setItem('tri', tri.value)
+})
 //rénisialiser les filtres 
 const renisialiser = document.getElementById("renitialiser")
 renisialiser.addEventListener('click', annulerFiltre)
@@ -416,3 +407,15 @@ async function selectcitie() {
 }
 selectcitie()
 
+
+//gestion d'erreur
+
+const actutalisationKPI = document.querySelector(".KPI")
+actutalisationKPI.addEventListener('click', async (e) => {
+    document.getElementById("eror-section-tableauBord").classList.add("hidden")
+    document.getElementById("tableau-bord").classList.remove("hidden")
+    actualiserKPI()
+})
+
+const actutalisationInventaire = document.querySelector(".Inventairee")
+actutalisationInventaire.addEventListener('click', appliqueFilter)
