@@ -4,6 +4,8 @@ const loading_section1 = document.querySelectorAll('#loading')
 const info_section1 = document.querySelectorAll("#info-section1")
 const loading_meteo = document.querySelectorAll("#loading-meteo")
 const meteoState = document.querySelectorAll(".meteo")
+
+
 export function showLoadingSectionKPI() {
     loading_section1.forEach((e) => {
         e.classList.remove("hidden")
@@ -11,6 +13,15 @@ export function showLoadingSectionKPI() {
     info_section1.forEach((e) => {
         e.classList.add("hidden")
     })
+}
+export function showloadingInventaire() {
+    document.getElementById("loading-inventaire").classList.remove("hidden")
+    document.getElementById("ParentCartes").classList.add("hidden")
+    const erreurtableau = document.getElementById("eror-section-tableauBord")
+    erreurtableau.classList.add("hidden")
+}
+export function hideloadingInventaire() {
+    document.getElementById("loading-inventaire").classList.add("hidden")
 }
 export function HideLoadingSectionKPI() {
     loading_section1.forEach((e) => {
@@ -36,7 +47,18 @@ export function HideLoadingMeteo() {
         btn.classList.remove("hidden")
     })
 }
-export function ErrorMeteo(){
-erreur.classList.remove("hidden")
-InfoMeteo.classList.add("hidden")
+export function ErrorMeteo() {
+    erreur.classList.remove("hidden")
+    InfoMeteo.classList.add("hidden")
+}
+
+
+export function erreurInventaire() {
+    const erreur = document.getElementById("eror-section-inventaire")
+    const parent = document.getElementById("ParentCartes")
+    parent.classList.add("hidden")
+    erreur.classList.remove("hidden")
+    const erreurtableau = document.getElementById("eror-section-tableauBord")
+    erreurtableau.classList.remove("hidden")
+    document.getElementById("tableau-bord").classList.add("hidden")
 }
