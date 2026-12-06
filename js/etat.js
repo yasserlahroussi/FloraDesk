@@ -54,11 +54,12 @@ export function ErrorMeteo() {
 
 
 export function erreurInventaire() {
-    const erreur = document.getElementById("eror-section-inventaire")
-    const parent = document.getElementById("ParentCartes")
-    parent.classList.add("hidden")
-    erreur.classList.remove("hidden")
-    const erreurtableau = document.getElementById("eror-section-tableauBord")
-    erreurtableau.classList.remove("hidden")
+    document.getElementById("eror-section-inventaire").classList.remove("hidden")
+    document.getElementById("ParentEmpty").classList.add("hidden")
+    document.getElementById("ParentCartes").classList.add("hidden")
+}
+
+export function erreurKPI() {
+    document.getElementById("eror-section-tableauBord").classList.remove("hidden")
     document.getElementById("tableau-bord").classList.add("hidden")
 }

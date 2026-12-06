@@ -1,7 +1,7 @@
 //point d'entrée, events, CRUD, recherche/filtre/tri
 import { afficheCartes, CalculeKPI, afficheCities } from './render.js'
 import { loaddata, AjoutCard, deletee, get_card, Modify_Plant, getMeteo } from './api.js'
-import { HideLoadingSectionKPI, showLoadingSectionKPI, ErrorMeteo, ShowLoadingMeteo, HideLoadingMeteo, erreurInventaire, showloadingInventaire, hideloadingInventaire } from './etat.js'
+import { HideLoadingSectionKPI, showLoadingSectionKPI, ErrorMeteo, ShowLoadingMeteo, HideLoadingMeteo, erreurInventaire, showloadingInventaire,erreurKPI, hideloadingInventaire } from './etat.js'
 import { cities } from '../data/cities.js'
 
 
@@ -29,7 +29,7 @@ async function actualiserKPI() {
     try {
         await affichageKPI()
     } catch (error) {
-        erreurInventaire()
+        erreurKPI()
     } finally {
         HideLoadingSectionKPI()
     }
