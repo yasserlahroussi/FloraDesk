@@ -9,6 +9,7 @@
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="/js/app.js" type="module" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.26/dist/sweetalert2.all.min.js"></script>
 </head>
 
 <body>
@@ -123,13 +124,13 @@
                 <div class="grid grid-cols-2 gap-8">
                     <div>
                         <label for="name-modify">Name :</label>
-                        <input type="text" class="input" name="name-modify">
+                        <input type="text" class="input" disabled name="name-modify">
                         <p id="alert-nom-modify" class="hidden p-2 text-[10px] text-[red]">saisi de nom est incorrect
                             (ne pas saisi des num)</p>
                     </div>
                     <div>
                         <label for="Sname-modify">Scientifique Name :</label>
-                        <input type="text" class="input" name="Sname-modify">
+                        <input type="text" class="input" disabled name="Sname-modify">
                         <p id="alert-Snom-modify" class="hidden p-2 text-[10px] text-[red]">saisi de nom Scientifique
                             est incorrect (ne pas saisi des num)</p>
                     </div>
@@ -147,7 +148,7 @@
                     </div>
                     <div>
                         <label for="exposition-modify">Exposition :</label>
-                        <select name="exposition-modify" class="select select-success">
+                        <select name="exposition-modify" disabled class="select select-success">
                             <option value="Plein soleil">Plein soleil</option>
                             <option value="Mi-ombre">Mi-ombre</option>
                         </select>
@@ -156,7 +157,8 @@
 
                 <div class="flex flex-col ">
                     <label for="watering-modify">Watering :</label>
-                    <select name="watering-modify" class="select select-success w-full" id="watering-modify-id">
+                    <select name="watering-modify" disabled class="select select-success w-full"
+                        id="watering-modify-id">
                         <option value="Fréquent">Fréquent</option>
                         <option value="Faible">Faible</option>
                         <option value="Modéré">Modéré</option>
@@ -180,7 +182,7 @@
                 </div>
                 <div class="flex flex-col">
                     <label for="image-modify">Image : </label>
-                    <input type="text" name="image-modify" class="input w-full">
+                    <input type="text" name="image-modify" disabled class="input w-full">
                     <p id="alert-image-modify" class="hidden p-2 text-[10px] text-[red]">saisi de lien est incorrect
                     </p>
                 </div>
@@ -203,7 +205,7 @@
                 <h1 class="text-[36px] font-bold">Tableau de bord</h1>
                 <p class="text-grey  text-[10px]">Vue d'ensemble de l'inventaire de la pépinière, mise à jour à chaque
                     modification.</p>
-                <div class="grid grid-cols-4 gap-8 p-3">
+                <div id="tableau-bord" class="grid grid-cols-4 gap-8 p-3">
                     <div class="bg-[white] p-3 rounded-xl">
                         <div class="flex items-center gap-2 p-3">
                             <div>
@@ -214,8 +216,11 @@
                             </div>
                             <h3 class="text-[14px] text-[#4b5b51]">Références</h3>
                         </div>
-                        <div class="p-2">
+                        <div id="info-section1" class="p-2">
                             <p class="text-[36px] font-bold" id="reference"></p>
+                        </div>
+                        <div id="loading" class="flex items-center justify-center bg-white/40 rounded-xl">
+                            <span class="loading loading-spinner loading-lg text-green"></span>
                         </div>
                     </div>
                     <div class="bg-[white] p-3 rounded-xl">
@@ -228,8 +233,11 @@
                             </div>
                             <h3 class="text-[14px] text-[#4b5b51]">Unités en stock</h3>
                         </div>
-                        <div class="p-2">
+                        <div id="info-section1" class="p-2">
                             <p class="text-[36px] font-bold" id="unite"></p>
+                        </div>
+                        <div id="loading" class="flex items-center justify-center bg-white/40 rounded-xl">
+                            <span class="loading loading-spinner loading-lg text-green"></span>
                         </div>
                     </div>
                     <div class="bg-[white] p-3 rounded-xl">
@@ -242,8 +250,11 @@
                             </div>
                             <h3 class="text-[14px] text-[#4b5b51]">Valeur du stock</h3>
                         </div>
-                        <div class="p-2">
+                        <div id="info-section1" class="p-2">
                             <p class="text-[36px] font-bold" id="valeurStock"></p>
+                        </div>
+                        <div id="loading" class="flex items-center justify-center bg-white/40 rounded-xl">
+                            <span class="loading loading-spinner loading-lg text-green"></span>
                         </div>
                     </div>
                     <div class="bg-[white] p-3 rounded-xl">
@@ -256,8 +267,11 @@
                             </div>
                             <h3 class="text-[14px] text-[#4b5b51]">En stock critique (5>)</h3>
                         </div>
-                        <div class="p-2">
+                        <div id="info-section1" class="p-2">
                             <p class="text-[36px] font-bold" id="critique"></p>
+                        </div>
+                        <div id="loading" class="flex items-center justify-center bg-white/40 rounded-xl">
+                            <span class="loading loading-spinner loading-lg text-green"></span>
                         </div>
                     </div>
                 </div>
@@ -276,36 +290,57 @@
                         Ville
                     </h5>
                     <div class="flex gap-5">
-                        <select class="p-2 rounded-lg min-w-50" name="" id="">
-                            <option value="">yasser</option>
+                        <select class="p-2 rounded-lg min-w-50" name="" id="cities-MA">
                         </select>
                         <div class="aura  aura-dual text-[green]">
-                            <button class="btn  bg-[green] text-white">Afficher</button>
+                            <button class="btn  bg-[green] text-white" id="btn-meteo">Afficher</button>
                         </div>
                     </div>
                 </div>
             </div>
-            <div>
-                <p>cities</p>
-                <p>ajwa2 ou kda</p>
+
+            <div id="meteo-affiche">
+                <div>
+                    <p class="text-[36px] font-bold" id="city">cities</p>
+                </div>
+                <div class="grid grid-cols-2 p-3 gap-4">
+                    <div class="bg-green-100 p-5 rounded-xl">
+                        <p class="text-[20px] font-medium">Température</p>
+                        <p class="text-[20px] meteo" id="temperature"></p>
+                        <div id="loading-meteo" class="flex items-center justify-center bg-white/40 rounded-xl">
+                            <span class="loading loading-spinner loading-lg text-green"></span>
+                        </div>
+                    </div>
+                    <div class="bg-green-100 p-5 rounded-xl">
+                        <p class="text-[20px] font-medium">Vent</p>
+                        <p class="text-[20px] meteo" id="vent"></p>
+                        <div id="loading-meteo" class="flex items-center justify-center bg-white/40 rounded-xl">
+                            <span class="loading loading-spinner loading-lg text-green"></span>
+                        </div>
+                    </div>
+                    <div class="bg-green-100 p-5 rounded-xl">
+                        <p class="text-[20px] font-medium">Précipitations</p>
+                        <p class="text-[20px] meteo" id="rain"></p>
+                        <div id="loading-meteo" class="flex items-center justify-center bg-white/40 rounded-xl">
+                            <span class="loading loading-spinner loading-lg text-green"></span>
+                        </div>
+                    </div>
+                    <div class="bg-green-100 p-5 rounded-xl">
+                        <p class="text-[18px] font-medium">Risque de pluie</p>
+                        <p class="text-[20px] meteo" id="risque"></p>
+                        <div id="loading-meteo" class="flex items-center justify-center bg-white/40 rounded-xl">
+                            <span class="loading loading-spinner loading-lg text-green"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-5 rounded-xl bg-blue-100 m-5 text-[15px] flex">
+                    <p class="font-bold">Conseil d'entretien :</p>
+                    <p id="conseil"></p>
+                </div>
             </div>
-            <div class="grid grid-cols-4 gap-4">
-                <div class="bg-green-100 p-5 rounded-xl">
-                    <p class="text-[20px] font-medium">Température</p>
-                    <p class="text-[20px]">14.2 °C</p>
-                </div>
-                <div class="bg-green-100 p-5 rounded-xl">
-                    <p class="text-[20px] font-medium">Vent</p>
-                    <p class="text-[15px]">14.2 km/h</p>
-                </div>
-                <div class="bg-green-100 p-5 rounded-xl">
-                    <p class="text-[20px] font-medium">Précipitations</p>
-                    <p class="text-[20px]">0 mm</p>
-                </div>
-                <div class="bg-green-100 p-5 rounded-xl">
-                    <p class="text-[18px] font-medium">Risque de pluie</p>
-                    <p class="text-[20px]">14 %</p>
-                </div>
+            <div id="eror-section"
+                class="hidden w-full p-10 bg-[green] m-5 rounded-lg flex justify-around items-center">
+                <p class="text-[white] text-[36px] font-bold">EROOOR!!! Cliquer a nouveau sur Afficher</p>
             </div>
         </section>
         <section class="p-10 bg-white m-10  rounded-xl">
@@ -341,8 +376,15 @@
                     </select>
                 </div>
             </div>
-            <div id="ParentCartes" class="grid grid-cols-3 gap-8 m-5">
-
+            <div id="loading" class="inset-0 z-50 flex items-center justify-center bg-black/40 p-40 m-10 rounded-xl">
+                <span class="loading loading-spinner loading-lg text-white"></span>
+            </div>
+            <div id="ParentCartes" class="grid grid-cols-4 gap-8 m-5">
+            </div>
+            <div id="ParentEmpty"
+                class="hidden p-10 bg-green-100 m-5 rounded-xl flex justify-center flex-col items-center">
+                <p>Pas de resultat pour votre filtre!!!!!</p>
+                <button class="btn" id="renitialiser">Réinitialiser les filtres</button>
             </div>
         </section>
     </main>

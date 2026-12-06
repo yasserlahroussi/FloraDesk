@@ -1,23 +1,33 @@
 //point d'entrée, events, CRUD, recherche/filtre/tri
-import { afficheCartes, CalculeKPI } from './render.js'
-import { loaddata, AjoutCard, deletee, get_card,Modify_Plant } from './api.js'
+import { afficheCartes, CalculeKPI, afficheCities } from './render.js'
+import { loaddata, AjoutCard, deletee, get_card, Modify_Plant, getMeteo } from './api.js'
+import { HideLoadingSectionKPI, showLoadingSectionKPI, ErrorMeteo, ShowLoadingMeteo, HideLoadingMeteo } from './etat.js'
+import { cities } from '../data/cities.js'
+
 
 const res = await loaddata()
 
+let StockDATA = [...res]
+
 //1 affichage des cartes 
+
 const parent = document.getElementById("ParentCartes")
 afficheCartes(parent, res)
 
+
+
 //2 affichage des  kpi 
-try {
+function affichageKPI() {
     const kpi = CalculeKPI(res)
     document.getElementById("reference").textContent = kpi.reference
     document.getElementById("unite").textContent = kpi.unite
     document.getElementById("valeurStock").textContent = kpi.prixTotal + " DH"
     document.getElementById("critique").textContent = kpi.stockCritique
-} catch (error) {
-
 }
+
+showLoadingSectionKPI()
+affichageKPI()
+HideLoadingSectionKPI()
 
 
 
@@ -25,31 +35,89 @@ try {
 
 
 //4 filtre/recherche/tri
-function Filtre() {
+// function Filtre() {
 
-    const recherche = document.getElementById("recherche")
-    const category = document.getElementById("categorySelect")
-    const tri = document.getElementById("sortSelect")
+//     const recherche = document.getElementById("recherche")
+//     const category = document.getElementById("categorySelect")
+//     const tri = document.getElementById("sortSelect")
 
-    //event
-    recherche.addEventListener('input', async () => {
-        console.log(recherche.value)
-        const res = await loaddata(category.value, tri.value, recherche.value)
-        afficheCartes(parent, res)
+//     //event
+//     recherche.addEventListener('input', async () => {
+//         console.log(recherche.value)
+//         const res = await loaddata(category.value, tri.value, recherche.value)
+//         afficheCartes(parent, res)
+//     })
+
+//     category.addEventListener('change', async () => {
+//         const res = await loaddata(category.value, tri.value, recherche.value)
+//         afficheCartes(parent, res)
+//     })
+
+//     tri.addEventListener('change', async () => {
+//         const res = await loaddata(category.value, tri.value, recherche.value)
+//         afficheCartes(parent, res)
+//     })
+// }
+
+
+const recherchee = document.getElementById("recherche")
+const category = document.getElementById("categorySelect")
+const tri = document.getElementById("sortSelect")
+
+function appliqueFilter() {
+    let recherche = recherchee.value.trim().toLowerCase()
+    let categorie = category.value
+    StockDATA = res.filter(plant => {
+        let matchName = plant.name.toLowerCase().includes(recherche)
+        let matchCategory = categorie === "" || plant.category === categorie
+        return matchName && matchCategory
     })
+    const valueSelectSort = tri.value
+    if (valueSelectSort === "") {
+        afficheCartes(parent, StockDATA)
+        return
+    }
+    switch (tri.value) {
+        case "name":
+            StockDATA.sort((a, b) => a.name.localeCompare(b.name))
+            break;
 
-    category.addEventListener('change', async () => {
-        const res = await loaddata(category.value, tri.value, recherche.value)
-        afficheCartes(parent, res)
-    })
+        case "-name":
+            StockDATA.sort((a, b) => b.name.localeCompare(a.name))
+            break;
 
-    tri.addEventListener('change', async () => {
-        const res = await loaddata(category.value, tri.value, recherche.value)
-        afficheCartes(parent, res)
-    })
+        case "price":
+            StockDATA.sort((a, b) => a.price - b.price)
+            break;
+        case "-price":
+            StockDATA.sort((a, b) => b.price - a.price)
+            break;
+
+        case "quantity":
+            StockDATA.sort((a, b) => a.quantity - b.quantity)
+            break;
+
+
+        case "-quantity":
+            StockDATA.sort((a, b) => b.quantity - a.quantity)
+            break;
+
+    }
+    afficheCartes(parent, StockDATA)
 }
-Filtre()
-
+function annulerFiltre() {
+    recherchee.value = ""
+    category.value = ""
+    tri.value = ""
+    appliqueFilter()
+}
+appliqueFilter()
+recherchee.addEventListener("input", appliqueFilter)
+category.addEventListener("change", appliqueFilter)
+tri.addEventListener("change", appliqueFilter)
+//rénisialiser les filtres 
+const renisialiser = document.getElementById("renitialiser")
+renisialiser.addEventListener('click', annulerFiltre)
 //5 CRUD
 
 //A ajoute des plantes
@@ -60,7 +128,7 @@ let nameCreation = false
 let nameScienceCreation = false
 let quantityCreation = false
 let priceCreation = false
-let imageCreation = false
+let imageCreation = true
 
 document.querySelector('[name="name-creation"]').addEventListener('input', (e) => {
     nameCreation = /^\p{L}[\p{L}\s'’\-]{1,49}$/u.test(document.querySelector('[name="name-creation"]').value)
@@ -117,7 +185,7 @@ document.querySelector('[name="price-creation"]').addEventListener('input', (e) 
 })
 
 document.querySelector('[name="image-creation"]').addEventListener('input', (e) => {
-    imageCreation = /^https?:\/\/[^\s/$.?#][^\s]*$/i.test(document.querySelector('[name="image-creation"]').value)
+    imageCreation = /^https?:\/\/[^\s/$.?#][^\s]*$/i.test(document.querySelector('[name="image-creation"]').value) ||document.querySelector('[name="image-creation"]').value.trim()==""
     const ALERT_IMAGE_CREATION = document.getElementById("alert-image-creation")
     if (imageCreation) {
         e.currentTarget.classList.add("input-success")
@@ -163,38 +231,9 @@ btnCreation.addEventListener('click', async (e) => {
 
 // formulaire de modification des plantes
 //regex de formulaires de modification 
-let Check_Name_Modify = true
-let Check_SName_Modify = true
 let Check_Quanity_Modify = true
 let Check_Price_Modify = true
-let Check_Image_Modify = true
 
-document.querySelector('[name="name-modify"]').addEventListener('input', (e) => {
-    Check_Name_Modify = /^\p{L}[\p{L}\s'’\-]{1,49}$/u.test(document.querySelector('[name="name-modify"]').value)
-    const ALERT_NOM_modify = document.getElementById("alert-nom-modify")
-    if (Check_Name_Modify) {
-        e.currentTarget.classList.add("input-success")
-        e.currentTarget.classList.remove("input-error")
-        ALERT_NOM_modify.classList.add("hidden")
-    } else {
-        e.currentTarget.classList.add("input-error")
-        e.currentTarget.classList.remove("input-success")
-        ALERT_NOM_modify.classList.remove("hidden")
-    }
-})
-document.querySelector('[name="Sname-modify"]').addEventListener('input', (e) => {
-    Check_SName_Modify = /^\p{L}[\p{L}\s'’\-]{1,49}$/u.test(document.querySelector('[name="Sname-modify"]').value)
-    const ALERT_SNOM_modify = document.getElementById("alert-Snom-modify")
-    if (Check_SName_Modify) {
-        e.currentTarget.classList.add("input-success")
-        e.currentTarget.classList.remove("input-error")
-        ALERT_SNOM_modify.classList.add("hidden")
-    } else {
-        e.currentTarget.classList.add("input-error")
-        e.currentTarget.classList.remove("input-success")
-        ALERT_SNOM_modify.classList.remove("hidden")
-    }
-})
 document.querySelector('[name="quantity-modify"]').addEventListener('input', (e) => {
     Check_Quanity_Modify = /^(0|[1-9]\d{0,4})$/.test(document.querySelector('[name="quantity-modify"]').value)
     const ALERT_QUANTITY_modify = document.getElementById("alert-quantity-modify")
@@ -221,19 +260,7 @@ document.querySelector('[name="price-modify"]').addEventListener('input', (e) =>
         ALERT_PRICE_modify.classList.remove("hidden")
     }
 })
-document.querySelector('[name="image-modify"]').addEventListener('input', (e) => {
-    Check_Image_Modify = /^https?:\/\/[^\s/$.?#][^\s]*$/i.test(document.querySelector('[name="image-modify"]').value)
-    const ALERT_IMAGE_modify = document.getElementById("alert-image-modify")
-    if (Check_Image_Modify) {
-        e.currentTarget.classList.add("input-success")
-        e.currentTarget.classList.remove("input-error")
-        ALERT_IMAGE_modify.classList.add("hidden")
-    } else {
-        e.currentTarget.classList.add("input-error")
-        e.currentTarget.classList.remove("input-success")
-        ALERT_IMAGE_modify.classList.remove("hidden")
-    }
-})
+
 
 //affichage des info des plantes dans la modal 
 parent.addEventListener('click', async (e) => {
@@ -256,9 +283,9 @@ parent.addEventListener('click', async (e) => {
 
 //submit des info de modification 
 const MODIFY = document.getElementById("btn-modify")
-MODIFY.addEventListener("click", async(e) => {
+MODIFY.addEventListener("click", async (e) => {
     const ALERT_MODIFY = document.getElementById("alert-global-modify")
-    const Check_Modify = Check_Name_Modify && Check_SName_Modify && Check_Quanity_Modify && Check_Price_Modify && Check_Image_Modify
+    const Check_Modify = Check_Quanity_Modify && Check_Price_Modify
     let objet = {
         id: my_modal_5.querySelector('[name="id-modify"]').value,
         name: my_modal_5.querySelector('[name="name-modify"]').value,
@@ -271,7 +298,7 @@ MODIFY.addEventListener("click", async(e) => {
         image: my_modal_5.querySelector('[name="image-modify"]').value
     }
     if (Check_Modify) {
-        await Modify_Plant(objet.id,objet)
+        await Modify_Plant(objet.id, objet)
         const res = await loaddata()
         afficheCartes(parent, res)
         document.getElementById("my_modal_1").close()
@@ -287,8 +314,93 @@ MODIFY.addEventListener("click", async(e) => {
 parent.addEventListener('click', async (e) => {
     const btn = e.target.closest('.delete')
     if (!btn) return
-    console.log(e.target)
-    console.log(btn.dataset.id)
     let id = btn.dataset.id
-    await deletee(id)
+    const swalWithBootstrapButtons = Swal.mixin({
+        customClass: {
+            confirmButton: "btn btn-success",
+            cancelButton: "btn btn-danger"
+        },
+        buttonsStyling: false
+    });
+    swalWithBootstrapButtons.fire({
+        title: "Are you sure?",
+        text: "You won't be able to revert this!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes, delete it!",
+        cancelButtonText: "No, cancel!",
+        reverseButtons: true
+    }).then(async (result) => {
+        if (result.isConfirmed) {
+            swalWithBootstrapButtons.fire({
+                title: "Deleted!",
+                text: "Plante supprimer avec success.",
+                icon: "success"
+            });
+            await deletee(id)
+        }
+        else if (result.dismiss === Swal.DismissReason.cancel) {
+
+            swalWithBootstrapButtons.fire({
+                title: "Cancelled",
+                text: "Plante n'a pas supprimer",
+                icon: "error"
+            });
+        }
+    });
+
 })
+
+//meteo
+afficheCities(cities, document.getElementById("cities-MA"))
+
+const citie = document.getElementById("cities-MA")
+const BTNcities = document.getElementById("btn-meteo")
+BTNcities.addEventListener('click', () => {
+    selectcitie()
+
+})
+
+async function selectcitie() {
+    const erreur = document.getElementById("eror-section")
+    const InfoMeteo = document.getElementById("meteo-affiche")
+    InfoMeteo.classList.remove("hidden")
+    erreur.classList.add("hidden")
+    const temperature = document.getElementById("temperature")
+    const vent = document.getElementById("vent")
+    const rain = document.getElementById("rain")
+    const rique = document.getElementById("risque")
+    const conseil = document.getElementById("conseil")
+    let option = citie.selectedOptions[0]
+    console.log(option)
+    ShowLoadingMeteo()
+    try {
+        const meteo = await getMeteo(option.dataset.lat, option.dataset.long)
+        console.log(meteo)
+        temperature.textContent = meteo.current.temperature_2m + " °C"
+        vent.textContent = meteo.current.wind_speed_10m + " km/h"
+        rain.textContent = meteo.current.precipitation + " mm"
+        rique.textContent = meteo.daily.precipitation_probability_max[0] + " %"
+        document.getElementById("city").textContent = citie.value + ", Maroc"
+
+        let ProbaPluie = meteo.daily.precipitation_probability_max[0]
+        if (ProbaPluie < 30) {
+            conseil.textContent = "  Le temps est probablement sec !!!"
+        } else if (ProbaPluie < 60) {
+            conseil.textContent = "  Une pluie est possible ! Surveillez la météo et évitez d'arroser excessivement vos plantes."
+        } else {
+            conseil.textContent = "  La pluie est probable ! Évitez l'arrosage inutile et protégez les plantes sensibles à l'excès d'eau."
+        }
+    } catch (eror) {
+        ErrorMeteo()
+        Swal.fire({
+            icon: "error",
+            title: "Oops...",
+            text: "Something went wrong!",
+        });
+    } finally {
+        HideLoadingMeteo()
+    }
+}
+selectcitie()
+

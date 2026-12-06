@@ -1,22 +1,7 @@
 //fetch Open-Meteo
 const api = 'http://localhost:3000';
-export async function loaddata(category = "", sort = "", search = "") {
-
-  let parametre = {}
-  if (category !== "") {
-    parametre.category = category
-  }
-  if (sort !== "") {
-    parametre._sort = sort
-  }
-  if (search !== "") {
-    parametre['name:contains'] = search
-  }
-  const response = await axios.get(`${api}/plants`, {
-    headers: {
-    },
-    params: parametre
-  });
+export async function loaddata() {
+  const response = await axios.get(`${api}/plants`);
   return response.data
 }
 
@@ -37,5 +22,29 @@ export async function Modify_Plant(id, data) {
 //delette
 export async function deletee(id) {
   await axios.delete(`${api}/plants/${id}`)
+}
 
+//api meteo
+const URL = 'https://api.open-meteo.com/v1/forecast'
+export async function getMeteo(latitude, longitude) {
+  const params = {
+    params: {
+      latitude,
+      longitude,
+      current: [
+        "temperature_2m",
+        "relative_humidity_2m",
+        "wind_speed_10m",
+        "apparent_temperature",
+        "is_day",
+        "precipitation"
+      ].join(","),
+      daily: "precipitation_probability_max",
+      timezone: "auto",
+      temperature_unit: "celsius",
+      wind_speed_unit: "kmh"
+    }
+  }
+       const { data } = await axios.get(URL, params);
+  return data;
 }
