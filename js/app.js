@@ -1,7 +1,7 @@
 //point d'entrée, events, CRUD, recherche/filtre/tri
 import { afficheCartes, CalculeKPI, afficheCities } from './render.js'
 import { loaddata, AjoutCard, deletee, get_card, Modify_Plant, getMeteo } from './api.js'
-import { HideLoadingSectionKPI, showLoadingSectionKPI, ErrorMeteo, ShowLoadingMeteo, HideLoadingMeteo, erreurInventaire, showloadingInventaire,erreurKPI, hideloadingInventaire } from './etat.js'
+import { HideLoadingSectionKPI, showLoadingSectionKPI, ErrorMeteo, ShowLoadingMeteo, HideLoadingMeteo, erreurInventaire, showloadingInventaire, erreurKPI, hideloadingInventaire } from './etat.js'
 import { cities } from '../data/cities.js'
 
 
@@ -217,8 +217,7 @@ btnCreation.addEventListener('click', async (e) => {
     }
     if (Check_Creation) {
         await AjoutCard(objet)
-        const res = await loaddata()
-        afficheCartes(parent, res)
+        appliqueFilter()
         document.getElementById("my_modal_1").close()
         ALERT_CREATION.classList.add("hidden")
         document.querySelector('[name="name-creation"]').value = ""
@@ -302,8 +301,7 @@ MODIFY.addEventListener("click", async (e) => {
     }
     if (Check_Modify) {
         await Modify_Plant(objet.id, objet)
-        const res = await loaddata()
-        afficheCartes(parent, res)
+        appliqueFilter()
         document.getElementById("my_modal_1").close()
         ALERT_MODIFY.classList.add("hidden")
     } else {
@@ -341,6 +339,7 @@ parent.addEventListener('click', async (e) => {
                 icon: "success"
             });
             await deletee(id)
+            appliqueFilter()
         }
         else if (result.dismiss === Swal.DismissReason.cancel) {
 
@@ -419,3 +418,22 @@ actutalisationKPI.addEventListener('click', async (e) => {
 
 const actutalisationInventaire = document.querySelector(".Inventairee")
 actutalisationInventaire.addEventListener('click', appliqueFilter)
+
+
+//gestion des onglet
+document.getElementById("KPI-Lien").addEventListener('click', () => {
+    document.getElementById("Tableau-KPI").classList.remove("hidden")
+    document.getElementById("Meteo-section").classList.add("hidden")
+    document.getElementById("inventaire-section").classList.add("hidden")
+})
+
+document.getElementById("meteo-lien").addEventListener('click', () => {
+    document.getElementById("Tableau-KPI").classList.add("hidden")
+    document.getElementById("Meteo-section").classList.remove("hidden")
+    document.getElementById("inventaire-section").classList.add("hidden")
+})
+document.getElementById("inventaire-lien").addEventListener('click', () => {
+    document.getElementById("Tableau-KPI").classList.add("hidden")
+    document.getElementById("Meteo-section").classList.add("hidden")
+    document.getElementById("inventaire-section").classList.remove("hidden")
+})
