@@ -2,19 +2,10 @@
 import { loaddata } from './api.js'
 const res = await loaddata()
 
-export function ajoutCategory(parent) {
-    let category = []
-    for (let i = 0; i < res.length; i++) {
-        if (!category.includes(res[i].category)) {
-            category.push(res[i].category)
-            const option = document.createElement("option")
-            option.textContent = res[i].category
-            parent.append(option)
-        }
-    }
-}
+
 
 export function afficheCartes(parent, data) {
+    parent.textContent=""
     for (let i = 0; i < data.length; i++) {
         const carte = document.createElement("div")
         carte.classList = " carte max-w-xs bg-green-50 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden"
@@ -94,6 +85,7 @@ export function afficheCartes(parent, data) {
         const btnSupprimer = document.createElement("button")
         btnSupprimer.classList="flex-1 w-full py-2 rounded-xl bg-red-100 text-red-700 font-medium hover:bg-red-200 transition-colors"
         btnSupprimer.textContent="Supprimer"
+        btnSupprimer.setAttribute("btn-delete",data[i].id)
         //btn modify
         const btnModify = document.createElement("button")
         btnModify.classList="flex-1 py-2 w-full rounded-xl bg-green-600 text-white font-medium hover:bg-green-700 transition-colors"

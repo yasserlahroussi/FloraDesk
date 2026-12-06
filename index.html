@@ -37,12 +37,79 @@
         </div>
         <dialog id="my_modal_1" class="modal">
             <div class="modal-box">
-                <h3 class="text-lg font-bold">Hello!</h3>
-                <p class="py-4">Press ESC key or click the button below to close</p>
-                <div class="modal-action">
-                    <form method="dialog">
-                        <button class="btn">Close</button>
-                    </form>
+                <h3 class="text-lg font-bold">Ajouter une plante</h3>
+                <p id="alert-global-creation" class="hidden text-[red] text-lg">Remplire tous les champs (Vérifier si il
+                    y a un champs rouge)</p>
+                <div class="grid grid-cols-2 gap-8">
+                    <div>
+                        <label for="name-creation">Name :</label>
+                        <input type="text" class="input" name="name-creation">
+                        <p id="alert-nom-creation" class="hidden p-2 text-[10px] text-[red]">saisi de nom est incorrect
+                            (ne pas saisi des num)</p>
+                    </div>
+                    <div>
+                        <label for="Sname-creation">Scientifique Name :</label>
+                        <input type="text" class="input" name="Sname-creation">
+                        <p id="alert-Snom-creation" class="hidden p-2 text-[10px] text-[red]">saisi de nom Scientifique
+                            est incorrect (ne pas saisi des num)</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-8">
+                    <div>
+                        <label for="category-creation">Category :</label>
+                        <select name="category-creation" class="select select-success">
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Plante d'intérieur">Plante d'intérieur</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                            <option value="Plante ornementale">Plante ornementale</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="exposition-creation">Exposition :</label>
+                        <select name="exposition-creation" class="select select-success">
+                            <option value="Plein soleil">Plein soleil</option>
+                            <option value="Mi-ombre">Mi-ombre</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex flex-col ">
+                    <label for="watering-creation">Watering :</label>
+                    <select name="watering-creation" class="select select-success w-full" id="watering-creation-id">
+                        <option value="Fréquent">Fréquent</option>
+                        <option value="Faible">Faible</option>
+                        <option value="Modéré">Modéré</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-8">
+                    <div>
+                        <label for="quantity-creation">Quantity :</label>
+                        <input type="text" class="input" name="quantity-creation">
+                        <p id="alert-quantity-creation" class="hidden p-2 text-[10px] text-[red]">saisi de nombre de
+                            quanitité
+                            est incorrect (ne pas saisi des lettres)</p>
+                    </div>
+                    <div>
+                        <label for="price-creation">Price :</label>
+                        <input type="text" class="input" name="price-creation">
+                        <p id="alert-price-creation" class="hidden p-2 text-[10px] text-[red]">saisi de nombre de Price est incorrect (ne pas saisi des lettres)</p>
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <label for="image-creation">Image : </label>
+                    <input type="text" name="image-creation" class="input w-full">
+                     <p id="alert-image-creation" class="hidden p-2 text-[10px] text-[red]">saisi de lien est incorrect</p>
+                </div>
+                <div class="grid grid-cols-2">
+                    <div class="pt-7">
+                        <button id="btn-creation" class="btn bg-green-100">Créer</button>
+                    </div>
+                    <div class="modal-action">
+                        <form method="dialog">
+                            <button class="btn">Close</button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </dialog>
@@ -112,6 +179,9 @@
                     </div>
                 </div>
             </div>
+            <div>
+
+            </div>
         </section>
         <section class="m-10 p-10 bg-white rounded-xl">
             <div class="flex justify-between">
@@ -167,24 +237,29 @@
                 <div class="grid">
                     <label for="category" class=" text-[20px] font-medium">catégorie</label>
                     <select name="category" class="select select-success" id="categorySelect">
-                        <option>Tous les catégories</option>
+                        <option value="">Tous les catégories</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
                     </select>
                 </div>
                 <div class="grid">
                     <label for="sort" class=" text-[20px] font-medium">Trier par</label>
-                    <select name="sort" class="select select-success" id="t">
-                        <option>Trier</option>
-                        <option>(A to Z)</option>
-                        <option>(Z to A)</option>
-                        <option>Price décroissant</option>
-                        <option>Price croissante</option>
-                        <option>Quantity décroissant</option>
-                        <option>Quantity croissante</option>
+                    <select name="sort" class="select select-success" id="sortSelect">
+                        <option value="">Trier</option>
+                        <option value="name">(A to Z)</option>
+                        <option value="-name">(Z to A)</option>
+                        <option value="-price">Price décroissant</option>
+                        <option value="price">Price croissante</option>
+                        <option value="-quantity">Quantity décroissant</option>
+                        <option value="quantity">Quantity croissante</option>
                     </select>
                 </div>
             </div>
             <div id="ParentCartes" class="grid grid-cols-3 gap-8 m-5">
-               
+
             </div>
         </section>
     </main>
