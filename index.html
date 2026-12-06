@@ -17,11 +17,7 @@
     <header class="flex flex-wrap justify-between md:justify-around items-center gap-4 p-4 md:p-10">
         <div class="flex items-center gap-3 md:gap-5">
             <div class="bg-[green] text-white p-2 md:p-3 rounded-lg">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14z"></path>
-                    <path d="M5 19c3-4 6-7 10-9"></path>
-                </svg>
+                <img src="plant-leaf-foliage-nature-garden-svgrepo-com.svg" alt="plant">
             </div>
             <div class="text-xl md:text-2xl">
                 FloraDesk
@@ -29,9 +25,9 @@
         </div>
         <nav class="order-3 w-full md:order-none md:w-auto">
             <ul class="flex justify-center gap-4 md:gap-8 text-sm md:text-base text-green-700">
-                <a>Tableau de bord</a>
-                <a>Météo</a>
-                <a>Inventaire</a>
+                <a id="KPI-Lien" class="font-bold p-3 rounded-lg hover:bg-green-200">Tableau de bord</a>
+                <a id="meteo-lien" class="font-bold p-3 rounded-lg hover:bg-green-200">Météo</a>
+                <a id="inventaire-lien" class="font-bold p-3 rounded-lg hover:bg-green-200">Inventaire</a>
             </ul>
         </nav>
         <div class="aura text-green-700 aura-dual">
@@ -207,7 +203,7 @@
 
     <main class="bg-[#F4F2EC] pb-4 md:pb-10">
 
-        <section>
+        <section id="Tableau-KPI">
             <div class="p-4 md:p-10">
                 <h1 class="text-2xl md:text-[36px] font-bold">Tableau de bord</h1>
                 <p class="text-gray-500 text-xs">Vue d'ensemble de l'inventaire de la pépinière, mise à jour à chaque
@@ -285,13 +281,13 @@
                 <div id="eror-section-tableauBord"
                     class="hidden mt-5 p-6 md:p-10 bg-[green] rounded-lg flex justify-around items-center text-center">
                     <p class="text-[white] text-xl md:text-[36px] font-bold">EROOOR!!! En Tableau de Bord</p>
-                    <button class="KPI btn" >Actualiser</button>
+                    <button class="KPI btn">Actualiser</button>
                 </div>
         </section>
 
 
-        <section class="mx-4 my-4 md:m-10 p-4 md:p-10 bg-white rounded-xl">
-            <div class="flex flex-col md:flex-row md:justify-between gap-4">
+        <section id="Meteo-section" class="hidden mt-10 mx-4 my-4 md:m-10 p-4 md:p-10 bg-white rounded-xl">
+            <div class="flex flex-col  md:flex-row md:justify-between gap-4">
                 <h3 class="text-xl md:text-[25px] font-bold">
                     Météo de la pépinière
                 </h3>
@@ -356,7 +352,7 @@
         </section>
 
 
-        <section class="p-4 md:p-10 bg-white mx-4 my-4 md:m-10 rounded-xl">
+        <section id="inventaire-section" class="hidden m-10 p-4 md:p-10 bg-white mx-4 my-4 md:m-10 rounded-xl">
             <h2 class="pb-5 text-2xl md:text-[36px] font-bold">
                 Inventaire de stock
             </h2>

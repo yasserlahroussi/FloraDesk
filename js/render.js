@@ -8,15 +8,14 @@ export function afficheCartes(parent, data) {
         erreur.classList.add("hidden")
         for (let i = 0; i < data.length; i++) {
             const carte = document.createElement("div")
-            carte.classList = " carte relative  max-w-xs bg-green-50 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden"
-            //partie image
+            carte.classList = " carte relative max-w-xs bg-green-50 rounded-2xl"
             const image = document.createElement("img")
-            image.classList = "w-full h-48 object-cover"
+            image.classList = "w-full h-48 object-cover rounded-xl"
             image.setAttribute("src", data[i].image)
             //span de produit moin de 5 en quantité 
             const span = document.createElement("span")
             span.textContent = "En stock critique"
-            span.classList = "absolute top-3 left-3 z-10 bg-orange-500 text-white text-xs font-semibold px-3 py-1 rounded-full shadow-md"
+            span.classList = "absolute top-3 left-3 z-10 bg-orange-500 text-white text-xs font-semibold px-3 py-1 rounded-full "
             //partie titre et info
             const partieText = document.createElement("div")
             partieText.classList = "p-5 flex flex-col gap-4"
@@ -87,12 +86,12 @@ export function afficheCartes(parent, data) {
             const partieModify = document.createElement("div")
             //btn supprimer 
             const btnSupprimer = document.createElement("button")
-            btnSupprimer.classList = "delete flex-1 w-full py-2 rounded-xl bg-red-100 text-red-700 font-medium hover:bg-red-200 transition-colors"
+            btnSupprimer.classList = "delete flex-1 w-full py-2 rounded-xl bg-red-100 text-red-700 font-medium hover:bg-red-200"
             btnSupprimer.textContent = "Supprimer"
             btnSupprimer.setAttribute("data-id", data[i].id)
             //btn modify
             const btnModify = document.createElement("button")
-            btnModify.classList = "modify flex-1 py-2 w-full rounded-xl bg-green-600 text-white font-medium hover:bg-green-700 transition-colors"
+            btnModify.classList = "modify flex-1 py-2 w-full rounded-xl bg-green-600 text-white font-medium hover:bg-green-700"
             btnModify.textContent = "Modifier"
             btnModify.setAttribute("data-id", data[i].id)
             //append btn
