@@ -1,11 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
 </head>
+
 <body>
-    
+    <header class="flex justify-around p-10 items-center">
+        <div class="flex items-center gap-5">
+            <div class="bg-[green] text-white p-3 rounded-lg">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14z"></path>
+                    <path d="M5 19c3-4 6-7 10-9"></path>
+                </svg>
+            </div>
+            <div class="text-2xl">
+                FloraDesk
+            </div>
+        </div>
+        <nav>
+            <ul class="flex gap-8 text-green">
+                <a>Tableau de bord</a>
+                <a>Météo</a>
+                <a>Inventaire</a>
+            </ul>
+        </nav>
+        <div class="aura text-green-700 aura-dual">
+            <button class="btn bg-[green] text-white" onclick="my_modal_1.showModal()">+ Ajouter une plante</button>
+        </div>
+        <dialog id="my_modal_1" class="modal">
+            <div class="modal-box">
+                <h3 class="text-lg font-bold">Hello!</h3>
+                <p class="py-4">Press ESC key or click the button below to close</p>
+                <div class="modal-action">
+                    <form method="dialog">
+                        <button class="btn">Close</button>
+                    </form>
+                </div>
+            </div>
+        </dialog>
+    </header>
+    <main class="bg-[#F4F2EC]">
+        <section>
+            <div class="p-10">
+                <h1 class="text-[36px] font-bold">Tableau de bord</h1>
+                <p class="text-grey  text-[10px]">Vue d'ensemble de l'inventaire de la pépinière, mise à jour à chaque
+                    modification.</p>
+                <div class="flex gap-8 p-3">
+                    <div class="bg-[white] p-3 rounded-xl">
+                        <div class="flex items-center gap-2 p-3">
+                            <div>
+                                <span
+                                    style="width: 36px; height: 36px; border-radius: 10px; background: #E7F0E1; color: #2E6A4D; display: inline-flex; align-items: center; justify-content: center">
+                                    <img src="cube-svgrepo-com (1).svg" alt="cube" class="p-1">
+                                </span>
+                            </div>
+                            <h3 class="text-[14px] text-[#4b5b51]">Références</h3>
+                        </div>
+                        <div class="p-2">
+                            <p class="text-[36px] font-bold">6</p>
+                        </div>
+                    </div>
+                    <div class="bg-[white] p-3 rounded-xl">
+                        <div class="flex items-center gap-2 p-3">
+                            <div>
+                                <span
+                                    style="width: 36px; height: 36px; border-radius: 10px; background: #E7F0E1; color: #2E6A4D; display: inline-flex; align-items: center; justify-content: center">
+                                    <img src="list-ul-alt-1-svgrepo-com.svg" alt="liste" class="p-1">
+                                </span>
+                            </div>
+                            <h3 class="text-[14px] text-[#4b5b51]">Unités en stock</h3>
+                        </div>
+                        <div class="p-2">
+                            <p class="text-[36px] font-bold">120</p>
+                        </div>
+                    </div>
+                    <div class="bg-[white] p-3 rounded-xl">
+                        <div class="flex items-center gap-2 p-3">
+                            <div>
+                                <span
+                                    style="width: 36px; height: 36px; border-radius: 10px; background: #E7F0E1; color: #2E6A4D; display: inline-flex; align-items: center; justify-content: center">
+                                    <img src="dollar-svgrepo-com.svg" alt="dollar" class="p-1">
+                                </span>
+                            </div>
+                            <h3 class="text-[14px] text-[#4b5b51]">Valeur du stock</h3>
+                        </div>
+                        <div class="p-2">
+                            <p class="text-[36px] font-bold">5 941 DH</p>
+                        </div>
+                    </div>
+                    <div class="bg-[white] p-3 rounded-xl">
+                        <div class="flex items-center gap-2 p-3">
+                            <div>
+                                <span
+                                    style="width: 36px; height: 36px; border-radius: 10px; background: #E7F0E1; color: #2E6A4D; display: inline-flex; align-items: center; justify-content: center">
+                                    <img src="stock-out-svgrepo-com.svg" alt="stock out" class="p-1">
+                                </span>
+                            </div>
+                            <h3 class="text-[14px] text-[#4b5b51]">En stock critique (5>)</h3>
+                        </div>
+                        <div class="p-2">
+                            <p class="text-[36px] font-bold">5</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="m-10 p-10 bg-white rounded-xl">
+            <div class="flex justify-between">
+                <h3 class="text-[25px] font-bold">
+                    Météo de la pépinière
+                </h3>
+                <div>
+                    <h5 class="text-[20px] font-medium">
+                        Ville
+                    </h5>
+                    <div class="flex gap-5">
+                        <select class="p-2 rounded-lg min-w-50" name="" id="">
+                            <option value="">yasser</option>
+                        </select>
+                        <div class="aura  aura-dual text-[green]">
+                            <button class="btn  bg-[green] text-white">Afficher</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <p>cities</p>
+                <p>ajwa2 ou kda</p>
+            </div>
+            <div class="grid grid-cols-4 gap-4">
+                <div class="bg-green-100 p-5 rounded-xl">
+                    <p class="text-[20px] font-medium">Température</p>
+                    <p class="text-[20px]">14.2 °C</p>
+                </div>
+                <div class="bg-green-100 p-5 rounded-xl">
+                    <p class="text-[20px] font-medium">Vent</p>
+                    <p class="text-[15px]">14.2 km/h</p>
+                </div>
+                <div class="bg-green-100 p-5 rounded-xl">
+                    <p class="text-[20px] font-medium">Précipitations</p>
+                    <p class="text-[20px]">0 mm</p>
+                </div>
+                <div class="bg-green-100 p-5 rounded-xl">
+                    <p class="text-[18px] font-medium">Risque de pluie</p>
+                    <p class="text-[20px]">14 %</p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>
+                Inventaire
+            </h2>
+            <div></div>
+        </section>
+    </main>
 </body>
+
 </html>
