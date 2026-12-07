@@ -304,7 +304,7 @@ MODIFY.addEventListener("click", async (e) => {
         await Modify_Plant(objet.id, objet)
         const res = await loaddata()
         afficheCartes(parent, res)
-        document.getElementById("my_modal_1").close()
+        document.getElementById("my_modal_5").close()
         ALERT_MODIFY.classList.add("hidden")
     } else {
         ALERT_MODIFY.classList.remove("hidden")
