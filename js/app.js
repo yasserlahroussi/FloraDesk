@@ -301,8 +301,10 @@ MODIFY.addEventListener("click", async (e) => {
     }
     if (Check_Modify) {
         await Modify_Plant(objet.id, objet)
-        appliqueFilter()
-        document.getElementById("my_modal_1").close()
+        const res = await loaddata()
+        afficheCartes(parent, res)
+        document.getElementById("my_modal_5").close()
+
         ALERT_MODIFY.classList.add("hidden")
     } else {
         ALERT_MODIFY.classList.remove("hidden")
