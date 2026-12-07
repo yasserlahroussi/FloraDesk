@@ -1,5 +1,6 @@
 //fetch Open-Meteo
-const api = 'http://localhost:3000';
+const api = "https://typicode.com";
+
 export async function loaddata() {
   let parametre = {}
   const response = await axios.get(`${api}/plants`, {
