@@ -1,150 +1,15 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-[
-    {
-      "id": "plt-001",
-      "name": "Menthe Verte",
-      "scientificName": "Mentha spicata",
-      "category": "Aromatique",
-      "exposition": "Mi-ombre",
-      "watering": "Fréquent",
-      "quantity": 46,
-      "price": 15,
-      "image": "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "plt-002",
-      "name": "Menthe Poivrée",
-      "scientificName": "Mentha piperita",
-      "category": "Aromatique",
-      "exposition": "Mi-ombre",
-      "watering": "Fréquent",
-      "quantity": 7,
-      "price": 35,
-      "image": "https://images.unsplash.com/photo-1591989331039-f645c3d7888c?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "plt-003",
-      "name": "Basilic Grand Vert",
-      "scientificName": "Ocimum basilicum",
-      "category": "Aromatique",
-      "exposition": "Plein soleil",
-      "watering": "Fréquent",
-      "quantity": 23,
-      "price": 19,
-      "image": "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "plt-004",
-      "name": "Basilic Pourpre",
-      "scientificName": "Ocimum basilicum purpurascens",
-      "category": "Aromatique",
-      "exposition": "Plein soleil",
-      "watering": "Fréquent",
-      "quantity": 1,
-      "price": 16,
-      "image": "https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "plt-005",
-      "name": "Romarin Officinal",
-      "scientificName": "Salvia rosmarinus",
-      "category": "Aromatique",
-      "exposition": "Plein soleil",
-      "watering": "Faible",
-      "quantity": 53,
-      "price": 15.5,
-      "image": "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-    },
+{
+  "plants": [
     {
       "id": "plt-006",
       "name": "Thym Commun",
       "scientificName": "Thymus vulgaris",
-      "category": "Aromatique",
+      "category": "Plante ornementale",
       "exposition": "Plein soleil",
       "watering": "Faible",
-      "quantity": 49,
-      "price": 35,
+      "quantity": "50",
+      "price": "35",
       "image": "https://images.unsplash.com/photo-1591989331039-f645c3d7888c?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "plt-007",
-      "name": "Thym Citron",
-      "scientificName": "Thymus citriodorus",
-      "category": "Aromatique",
-      "exposition": "Plein soleil",
-      "watering": "Faible",
-      "quantity": 63,
-      "price": 29,
-      "image": "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "plt-008",
-      "name": "Sauge Officinale",
-      "scientificName": "Salvia officinalis",
-      "category": "Aromatique",
-      "exposition": "Plein soleil",
-      "watering": "Faible",
-      "quantity": 0,
-      "price": 30,
-      "image": "https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "plt-009",
-      "name": "Persil Plat",
-      "scientificName": "Petroselinum crispum",
-      "category": "Aromatique",
-      "exposition": "Mi-ombre",
-      "watering": "Modéré",
-      "quantity": 33,
-      "price": 13,
-      "image": "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "plt-010",
-      "name": "Persil Frisé",
-      "scientificName": "Petroselinum crispum crispum",
-      "category": "Aromatique",
-      "exposition": "Mi-ombre",
-      "watering": "Modéré",
-      "quantity": 7,
-      "price": 14.5,
-      "image": "https://images.unsplash.com/photo-1591989331039-f645c3d7888c?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "plt-011",
-      "name": "Coriandre Fraîche",
-      "scientificName": "Coriandrum sativum",
-      "category": "Aromatique",
-      "exposition": "Mi-ombre",
-      "watering": "Modéré",
-      "quantity": 19,
-      "price": 19,
-      "image": "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "plt-012",
-      "name": "Ciboulette Commune",
-      "scientificName": "Allium schoenoprasum",
-      "category": "Aromatique",
-      "exposition": "Plein soleil",
-      "watering": "Modéré",
-      "quantity": 4,
-      "price": 31,
-      "image": "https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80"
     },
     {
       "id": "plt-013",
@@ -153,8 +18,8 @@
       "category": "Aromatique",
       "exposition": "Plein soleil",
       "watering": "Modéré",
-      "quantity": 7,
-      "price": 29,
+      "quantity": "4",
+      "price": "29",
       "image": "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
     },
     {
@@ -1334,4 +1199,6 @@
       "price": 109.5,
       "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

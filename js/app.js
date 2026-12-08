@@ -1,18 +1,10 @@
 //point d'entrée, events, CRUD, recherche/filtre/tri
 import { afficheCartes, CalculeKPI, afficheCities } from './render.js'
-import { loaddata, AjoutCard, deletee, get_card, Modify_Plant, getMeteo } from './api.js'
+import { loaddata, AjoutCard, deletee, GetCard, ModifyPlant, getMeteo } from './api.js'
 import { HideLoadingSectionKPI, showLoadingSectionKPI, ErrorMeteo, ShowLoadingMeteo, HideLoadingMeteo, erreurInventaire, showloadingInventaire, erreurKPI, hideloadingInventaire } from './etat.js'
 import { cities } from '../data/cities.js'
 
-
-
-//1 affichage des cartes
-const parent = document.getElementById("ParentCartes")
-
-let StockDATA = []
-
-
-//2 affichage des  kpi 
+//affichage des  kpi 
 async function affichageKPI() {
     const res = await loaddata()
     const kpi = CalculeKPI(res)
@@ -50,11 +42,9 @@ async function appliqueFilter() {
         let recherche = recherchee.value.trim().toLowerCase()
         const res = await loaddata()
         let categorie = category.value
-        StockDATA = res.filter(plant => {
-            let matchName = plant.name.toLowerCase().includes(recherche)
-            let matchCategory = categorie === "" || plant.category === categorie
-            return matchName && matchCategory
-        })
+        let StockDATA = res.filter(plant =>
+            plant.name.toLowerCase().includes(recherche) &&
+            (categorie === "" || plant.category === categorie))
         switch (tri.value) {
             case "name":
                 StockDATA.sort((a, b) => a.name.localeCompare(b.name))
@@ -83,6 +73,7 @@ async function appliqueFilter() {
         }
         const parent = document.getElementById("ParentCartes")
         afficheCartes(parent, StockDATA)
+        actualiserKPI()
     } catch (error) {
         erreurInventaire()
         document.getElementById("ParentCartes").classList.add("hidden")
@@ -121,9 +112,9 @@ tri.addEventListener("change", () => {
 //rénisialiser les filtres 
 const renisialiser = document.getElementById("renitialiser")
 renisialiser.addEventListener('click', annulerFiltre)
-//5 CRUD
+// CRUD
 
-//A ajoute des plantes
+// ajoute des plantes
 
 //formulaire de creation des plantes
 
@@ -216,8 +207,16 @@ btnCreation.addEventListener('click', async (e) => {
         image: document.querySelector('[name="image-creation"]').value
     }
     if (Check_Creation) {
-        await AjoutCard(objet)
-        appliqueFilter()
+        showloadingInventaire()
+        try {
+            await AjoutCard(objet)
+            appliqueFilter()
+            actualiserKPI()
+        } catch (error) {
+            erreurInventaire()
+        } finally {
+            hideloadingInventaire()
+        }
         document.getElementById("my_modal_1").close()
         ALERT_CREATION.classList.add("hidden")
         document.querySelector('[name="name-creation"]').value = ""
@@ -270,17 +269,24 @@ parent.addEventListener('click', async (e) => {
     if (!btn) return
     console.log(btn)
     let id = btn.dataset.id
-    let { data } = await get_card(id)
-    my_modal_5.showModal()
-    my_modal_5.querySelector('[name="name-modify"]').value = data.name
-    my_modal_5.querySelector('[name="Sname-modify"]').value = data.scientificName
-    my_modal_5.querySelector('[name="category-modify"]').value = data.category
-    my_modal_5.querySelector('[name="exposition-modify"]').value = data.exposition
-    my_modal_5.querySelector('[name="watering-modify"]').value = data.watering
-    my_modal_5.querySelector('[name="quantity-modify"]').value = data.quantity
-    my_modal_5.querySelector('[name="price-modify"]').value = data.price
-    my_modal_5.querySelector('[name="image-modify"]').value = data.image
-    my_modal_5.querySelector('[name="id-modify"]').value = data.id
+    showloadingInventaire()
+    try {
+        let { data } = await GetCard(id)
+        my_modal_5.showModal()
+        my_modal_5.querySelector('[name="name-modify"]').value = data.name
+        my_modal_5.querySelector('[name="Sname-modify"]').value = data.scientificName
+        my_modal_5.querySelector('[name="category-modify"]').value = data.category
+        my_modal_5.querySelector('[name="exposition-modify"]').value = data.exposition
+        my_modal_5.querySelector('[name="watering-modify"]').value = data.watering
+        my_modal_5.querySelector('[name="quantity-modify"]').value = data.quantity
+        my_modal_5.querySelector('[name="price-modify"]').value = data.price
+        my_modal_5.querySelector('[name="image-modify"]').value = data.image
+        my_modal_5.querySelector('[name="id-modify"]').value = data.id
+    } catch (error) {
+        erreurInventaire()
+    } finally {
+        hideloadingInventaire()
+    }
 })
 
 //submit des info de modification 
@@ -300,11 +306,17 @@ MODIFY.addEventListener("click", async (e) => {
         image: my_modal_5.querySelector('[name="image-modify"]').value
     }
     if (Check_Modify) {
-        await Modify_Plant(objet.id, objet)
-        const res = await loaddata()
-        afficheCartes(parent, res)
-        document.getElementById("my_modal_5").close()
-
+        showloadingInventaire()
+        try {
+            document.getElementById("my_modal_5").close()
+            await ModifyPlant(objet.id, objet)
+            appliqueFilter()
+            actualiserKPI()
+        } catch (error) {
+            erreurInventaire()
+        } finally {
+            hideloadingInventaire()
+        }
         ALERT_MODIFY.classList.add("hidden")
     } else {
         ALERT_MODIFY.classList.remove("hidden")
@@ -340,8 +352,16 @@ parent.addEventListener('click', async (e) => {
                 text: "Plante supprimer avec success.",
                 icon: "success"
             });
-            await deletee(id)
-            appliqueFilter()
+            showloadingInventaire()
+            try {
+                await deletee(id)
+                appliqueFilter()
+                actualiserKPI()
+            } catch (error) {
+                erreurInventaire()
+            } finally {
+                hideloadingInventaire()
+            }
         }
         else if (result.dismiss === Swal.DismissReason.cancel) {
 
@@ -376,7 +396,6 @@ async function selectcitie() {
     const rique = document.getElementById("risque")
     const conseil = document.getElementById("conseil")
     let option = citie.selectedOptions[0]
-    console.log(option)
     ShowLoadingMeteo()
     try {
         const meteo = await getMeteo(option.dataset.lat, option.dataset.long)
@@ -419,7 +438,7 @@ actutalisationKPI.addEventListener('click', async (e) => {
 })
 
 const actutalisationInventaire = document.querySelector(".Inventairee")
-actutalisationInventaire.addEventListener('click', appliqueFilter)
+actutalisationInventaire.addEventListener('click', appliqueFilter())
 
 
 //gestion des onglet
@@ -439,3 +458,4 @@ document.getElementById("inventaire-lien").addEventListener('click', () => {
     document.getElementById("Meteo-section").classList.add("hidden")
     document.getElementById("inventaire-section").classList.remove("hidden")
 })
+
