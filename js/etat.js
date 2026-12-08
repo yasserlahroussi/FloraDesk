@@ -22,6 +22,7 @@ export function showloadingInventaire() {
 }
 export function hideloadingInventaire() {
     document.getElementById("loading-inventaire").classList.add("hidden")
+    document.getElementById("ParentCartes").classList.remove("hidden")
 }
 export function HideLoadingSectionKPI() {
     loading_section1.forEach((e) => {
