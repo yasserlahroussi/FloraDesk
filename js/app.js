@@ -269,7 +269,6 @@ parent.addEventListener('click', async (e) => {
     if (!btn) return
     console.log(btn)
     let id = btn.dataset.id
-    showloadingInventaire()
     try {
         let { data } = await GetCard(id)
         my_modal_5.showModal()
@@ -284,8 +283,6 @@ parent.addEventListener('click', async (e) => {
         my_modal_5.querySelector('[name="id-modify"]').value = data.id
     } catch (error) {
         erreurInventaire()
-    } finally {
-        hideloadingInventaire()
     }
 })
 
@@ -399,7 +396,6 @@ async function selectcitie() {
     ShowLoadingMeteo()
     try {
         const meteo = await getMeteo(option.dataset.lat, option.dataset.long)
-        console.log(meteo)
         temperature.textContent = meteo.current.temperature_2m + " °C"
         vent.textContent = meteo.current.wind_speed_10m + " km/h"
         rain.textContent = meteo.current.precipitation + " mm"
