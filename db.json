@@ -12,28 +12,6 @@
       "image": "https://images.unsplash.com/photo-1591989331039-f645c3d7888c?auto=format&fit=crop&w=600&q=80"
     },
     {
-      "id": "plt-009",
-      "name": "Persil Plat",
-      "scientificName": "Petroselinum crispum",
-      "category": "Aromatique",
-      "exposition": "Mi-ombre",
-      "watering": "Modéré",
-      "quantity": "33",
-      "price": "13",
-      "image": "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "plt-012",
-      "name": "Ciboulette Commune",
-      "scientificName": "Allium schoenoprasum",
-      "category": "Aromatique",
-      "exposition": "Plein soleil",
-      "watering": "Modéré",
-      "quantity": "17",
-      "price": "31",
-      "image": "https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80"
-    },
-    {
       "id": "plt-013",
       "name": "Verveine Odorante",
       "scientificName": "Aloysia citrodora",
@@ -1220,6 +1198,17 @@
       "quantity": 5,
       "price": 109.5,
       "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "name": "yasser",
+      "scientificName": "yasser",
+      "category": "Aromatique",
+      "exposition": "Plein soleil",
+      "watering": "Fréquent",
+      "quantity": "3",
+      "price": "4",
+      "image": "",
+      "id": "gSrYu1CXj2c"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
