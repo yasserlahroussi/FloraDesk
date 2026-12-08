@@ -269,17 +269,24 @@ parent.addEventListener('click', async (e) => {
     if (!btn) return
     console.log(btn)
     let id = btn.dataset.id
-    let { data } = await GetCard(id)
-    my_modal_5.showModal()
-    my_modal_5.querySelector('[name="name-modify"]').value = data.name
-    my_modal_5.querySelector('[name="Sname-modify"]').value = data.scientificName
-    my_modal_5.querySelector('[name="category-modify"]').value = data.category
-    my_modal_5.querySelector('[name="exposition-modify"]').value = data.exposition
-    my_modal_5.querySelector('[name="watering-modify"]').value = data.watering
-    my_modal_5.querySelector('[name="quantity-modify"]').value = data.quantity
-    my_modal_5.querySelector('[name="price-modify"]').value = data.price
-    my_modal_5.querySelector('[name="image-modify"]').value = data.image
-    my_modal_5.querySelector('[name="id-modify"]').value = data.id
+    showloadingInventaire()
+    try {
+        let { data } = await GetCard(id)
+        my_modal_5.showModal()
+        my_modal_5.querySelector('[name="name-modify"]').value = data.name
+        my_modal_5.querySelector('[name="Sname-modify"]').value = data.scientificName
+        my_modal_5.querySelector('[name="category-modify"]').value = data.category
+        my_modal_5.querySelector('[name="exposition-modify"]').value = data.exposition
+        my_modal_5.querySelector('[name="watering-modify"]').value = data.watering
+        my_modal_5.querySelector('[name="quantity-modify"]').value = data.quantity
+        my_modal_5.querySelector('[name="price-modify"]').value = data.price
+        my_modal_5.querySelector('[name="image-modify"]').value = data.image
+        my_modal_5.querySelector('[name="id-modify"]').value = data.id
+    } catch (error) {
+        erreurInventaire()
+    } finally {
+        hideloadingInventaire()
+    }
 })
 
 //submit des info de modification 
@@ -299,18 +306,17 @@ MODIFY.addEventListener("click", async (e) => {
         image: my_modal_5.querySelector('[name="image-modify"]').value
     }
     if (Check_Modify) {
+        showloadingInventaire()
         try {
+            document.getElementById("my_modal_5").close()
             await ModifyPlant(objet.id, objet)
             appliqueFilter()
             actualiserKPI()
         } catch (error) {
-             
+            erreurInventaire()
+        } finally {
+            hideloadingInventaire()
         }
-
-        const res = await loaddata()
-        afficheCartes(parent, res)
-        document.getElementById("my_modal_5").close()
-
         ALERT_MODIFY.classList.add("hidden")
     } else {
         ALERT_MODIFY.classList.remove("hidden")
@@ -346,8 +352,16 @@ parent.addEventListener('click', async (e) => {
                 text: "Plante supprimer avec success.",
                 icon: "success"
             });
-            await deletee(id)
-            appliqueFilter()
+            showloadingInventaire()
+            try {
+                await deletee(id)
+                appliqueFilter()
+                actualiserKPI()
+            } catch (error) {
+                erreurInventaire()
+            } finally {
+                hideloadingInventaire()
+            }
         }
         else if (result.dismiss === Swal.DismissReason.cancel) {
 
@@ -382,7 +396,6 @@ async function selectcitie() {
     const rique = document.getElementById("risque")
     const conseil = document.getElementById("conseil")
     let option = citie.selectedOptions[0]
-    console.log(option)
     ShowLoadingMeteo()
     try {
         const meteo = await getMeteo(option.dataset.lat, option.dataset.long)
@@ -425,7 +438,7 @@ actutalisationKPI.addEventListener('click', async (e) => {
 })
 
 const actutalisationInventaire = document.querySelector(".Inventairee")
-actutalisationInventaire.addEventListener('click', appliqueFilter)
+actutalisationInventaire.addEventListener('click', appliqueFilter())
 
 
 //gestion des onglet

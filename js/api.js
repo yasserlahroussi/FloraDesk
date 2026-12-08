@@ -1,27 +1,26 @@
-const LOCAL_API = 'http://localhost:3000';
+const PLANT_API = 'http://localhost:3000';
 export async function loaddata() {
-  let parametre = {}
-  const response = await axios.get(`${LOCAL_API}/plants`);
+  const response = await axios.get(`${PLANT_API}/plants`);
   return response.data
 }
 
 // creation des cartes
 export async function AjoutCard(data) {
-  await axios.post(`${LOCAL_API}/plants`, data)
+  await axios.post(`${PLANT_API}/plants`, data)
 }
 
 //modification des cartes 
 export async function GetCard(id) {
-  return await axios.get(`${LOCAL_API}/plants/${id}`)
+  return await axios.get(`${PLANT_API}/plants/${id}`)
 }
 export async function ModifyPlant(id, data) {
-  await axios.put(`${LOCAL_API}/plants/${id}`, data)
+  await axios.put(`${PLANT_API}/plants/${id}`, data)
 }
 
 
 //delette
 export async function deletee(id) {
-  await axios.delete(`${LOCAL_API}/plants/${id}`)
+  await axios.delete(`${PLANT_API}/plants/${id}`)
 }
 
 //api meteo
